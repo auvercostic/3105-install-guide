@@ -1,0 +1,1731 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/png" href="assets/3105-icon.png" />
+<link rel="apple-touch-icon" href="assets/3105-icon.png" />
+<meta property="og:image" content="assets/3105-screenshot.jpg" />
+<title>3105 Install Guide — Hướng dẫn cài đặt 3105</title>
+<meta name="description" content="Bilingual (English / Tiếng Việt) guide to installing 3105 on iPhone and iPad: download 3.0.1 / 2.3 beta / 2.0, check which version fits your iOS, sign correctly, step-by-step install and troubleshooting." />
+<style>
+  :root{
+    --bg:#f7f4f1; --ink:#221610; --muted:#5c4638; --faint:#715a4c;
+    --glass:rgba(255,255,255,.62); --glass-strong:rgba(255,255,255,.82);
+    --border:rgba(255,255,255,.75); --line:rgba(34,22,16,.11);
+    --accent:#c2410c; --accent-ink:#ffffff; --accent-soft:rgba(249,93,1,.13);
+    --teal:#0b7a6e; --pink:#e8590c;
+    --warn-bg:rgba(255,244,214,.78); --warn-border:rgba(217,164,32,.55); --warn-ink:#5c4300;
+    --ok-bg:rgba(220,248,232,.85); --ok-ink:#075e3a; --ok-border:rgba(16,150,90,.5);
+    --bad-bg:rgba(255,228,230,.88); --bad-ink:#8a1030; --bad-border:rgba(220,60,90,.5);
+    --amber-bg:rgba(255,244,214,.9); --amber-ink:#6b4e00; --amber-border:rgba(217,164,32,.6);
+    --code-bg:rgba(34,22,16,.08); --shadow:0 18px 45px rgba(140,70,20,.16);
+    --blob1:rgba(255,171,115,.55); --blob2:rgba(255,205,160,.5); --blob3:rgba(154,240,214,.35);
+    --header-bg:rgba(250,246,242,.74); --header-bg-strong:rgba(250,246,242,.93);
+    --nav-offset:150px; --anchor-offset:222px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#150f0b; --ink:#fff5ec; --muted:#e6d2c2; --faint:#c9ae9a;
+      --glass:rgba(255,255,255,.07); --glass-strong:rgba(255,255,255,.12);
+      --border:rgba(255,255,255,.16); --line:rgba(255,255,255,.12);
+      --accent:#ffab73; --accent-ink:#2a1400; --accent-soft:rgba(255,171,115,.17);
+      --teal:#4fe0c8; --pink:#ff8a5c;
+      --warn-bg:rgba(90,66,8,.38); --warn-border:rgba(240,190,60,.5); --warn-ink:#ffe9b0;
+      --ok-bg:rgba(10,80,50,.45); --ok-ink:#a7f3cd; --ok-border:rgba(60,210,140,.55);
+      --bad-bg:rgba(110,20,45,.45); --bad-ink:#ffc9d4; --bad-border:rgba(255,110,140,.55);
+      --amber-bg:rgba(90,66,8,.45); --amber-ink:#ffe9b0; --amber-border:rgba(240,190,60,.6);
+      --code-bg:rgba(255,255,255,.12); --shadow:0 18px 45px rgba(0,0,0,.45);
+      --blob1:rgba(200,90,20,.38); --blob2:rgba(150,60,10,.3); --blob3:rgba(20,140,120,.22);
+      --header-bg:rgba(26,17,11,.74); --header-bg-strong:rgba(26,17,11,.93);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#150f0b; --ink:#fff5ec; --muted:#e6d2c2; --faint:#c9ae9a;
+    --glass:rgba(255,255,255,.07); --glass-strong:rgba(255,255,255,.12);
+    --border:rgba(255,255,255,.16); --line:rgba(255,255,255,.12);
+    --accent:#ffab73; --accent-ink:#2a1400; --accent-soft:rgba(255,171,115,.17);
+    --teal:#4fe0c8; --pink:#ff8a5c;
+    --warn-bg:rgba(90,66,8,.38); --warn-border:rgba(240,190,60,.5); --warn-ink:#ffe9b0;
+    --ok-bg:rgba(10,80,50,.45); --ok-ink:#a7f3cd; --ok-border:rgba(60,210,140,.55);
+    --bad-bg:rgba(110,20,45,.45); --bad-ink:#ffc9d4; --bad-border:rgba(255,110,140,.55);
+    --amber-bg:rgba(90,66,8,.45); --amber-ink:#ffe9b0; --amber-border:rgba(240,190,60,.6);
+    --code-bg:rgba(255,255,255,.12); --shadow:0 18px 45px rgba(0,0,0,.45);
+    --blob1:rgba(200,90,20,.38); --blob2:rgba(150,60,10,.3); --blob3:rgba(20,140,120,.22);
+    --header-bg:rgba(26,17,11,.74); --header-bg-strong:rgba(26,17,11,.93);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink); background:var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  .bg{position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none}
+  .bg::before,.bg::after{content:""; position:absolute; border-radius:50%; filter:blur(70px)}
+  .bg::before{width:62vw;height:62vw;min-width:420px;min-height:420px;top:-22vw;left:-14vw;background:radial-gradient(circle at 35% 35%,var(--blob1),transparent 68%)}
+  .bg::after{width:58vw;height:58vw;min-width:400px;min-height:400px;top:6vh;right:-20vw;background:radial-gradient(circle at 60% 40%,var(--blob2),transparent 68%)}
+  .bg i{position:absolute;width:50vw;height:50vw;min-width:360px;min-height:360px;bottom:-24vw;left:26vw;border-radius:50%;filter:blur(80px);background:radial-gradient(circle at 50% 50%,var(--blob3),transparent 68%)}
+  a{color:var(--accent); text-underline-offset:3px}
+  code{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace; font-size:.88em; background:var(--code-bg); padding:.12em .42em; border-radius:7px; word-break:break-all}
+  :focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:8px}
+
+  /* One navbar: brand row + tab segmented control in a single glass bar,
+     aligned to the same 1060px column as the page content. */
+  header{
+    position:sticky; top:0; z-index:50; max-width:1060px; margin:0 auto;
+    padding:calc(10px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px));
+    pointer-events:none;
+  }
+  .navbar{pointer-events:auto;background:var(--header-bg);border:1px solid var(--border);border-radius:26px;
+    padding:10px 12px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+    -webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+    transition:background-color .25s,box-shadow .25s}
+  header.is-scrolled .navbar{background:var(--header-bg-strong);
+    box-shadow:0 16px 38px rgba(90,45,8,.18),inset 0 1px 0 rgba(255,255,255,.35)}
+  .header-inner{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;padding:0 2px 10px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);min-height:44px;margin-right:auto;flex:none}
+  .brand-icon{width:40px;height:40px;border-radius:11px;display:block;object-fit:cover;flex:none;
+    box-shadow:0 8px 18px rgba(220,90,10,.35)}
+  .brand b{font-size:19px;letter-spacing:-.01em;line-height:1.2}
+  .brand .brand-text span{display:block;font-size:12.5px;color:var(--faint);line-height:1.25;font-weight:500;white-space:nowrap}
+  .controls{display:flex;align-items:center;gap:8px;flex:none}
+  .lang-toggle{display:flex;background:var(--code-bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .lang-toggle button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:14.5px;font-weight:650;
+    min-height:38px;padding:6px 15px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    transition:background-color .2s,color .2s}
+  .lang-toggle button:hover{color:var(--ink)}
+  .lang-toggle button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);
+    box-shadow:0 3px 10px rgba(194,65,12,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+  .lang-short{display:none}
+  .theme-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--code-bg);color:var(--ink);
+    font-size:18px;cursor:pointer;display:grid;place-items:center;flex:none;transition:background-color .2s}
+  .theme-btn:hover{background:var(--accent-soft)}
+  .theme-btn svg{display:block}
+  .theme-btn .ic-sun{display:none}
+  .theme-btn[data-icon="sun"] .ic-sun{display:block}
+  .theme-btn[data-icon="sun"] .ic-moon{display:none}
+
+  main{max-width:1060px;margin:0 auto;padding:8px 18px 30px}
+  section{scroll-margin-top:var(--nav-offset);margin-top:34px}
+  h1{font-size:clamp(38px,7vw,64px);line-height:1.06;letter-spacing:-.025em;margin:14px 0 16px;font-weight:800}
+  h1 .grad{background:linear-gradient(95deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:clamp(27px,4.6vw,36px);letter-spacing:-.02em;line-height:1.18;margin:0 0 10px;font-weight:780}
+  h3{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+  .lead{font-size:clamp(17.5px,2.6vw,20.5px);color:var(--muted);max-width:44em;margin:0 0 22px}
+  .sub{color:var(--muted);max-width:46em;margin:0 0 20px}
+  .glass{background:var(--glass);border:1px solid var(--border);border-radius:26px;box-shadow:var(--shadow);
+    -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+  .pad{padding:clamp(20px,4vw,32px)}
+
+  .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center;padding:38px 0 6px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--border);border-radius:999px;
+    padding:7px 14px;font-size:13.5px;font-weight:650;color:var(--muted);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
+  .cta-row{display:flex;flex-wrap:wrap;gap:11px;margin-top:6px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:999px;
+    font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;border:1px solid var(--border);
+    background:var(--glass-strong);color:var(--ink);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:0 12px 26px rgba(194,65,12,.35)}
+  .btn:active{transform:scale(.98)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .chip{background:var(--glass);border:1px solid var(--border);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--muted)}
+  .chip code{background:none;padding:0;color:var(--accent);font-weight:700}
+
+  .phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0}
+  .phone{width:min(282px,78vw);border-radius:44px;padding:10px;background:#101010;
+    border:1px solid var(--border);box-shadow:var(--shadow)}
+  .phone img{display:block;width:100%;height:auto;border-radius:36px}
+  .shot-cap{color:var(--faint);font-size:14px;font-weight:600;text-align:center}
+
+  .warn{margin-top:30px;background:var(--warn-bg);border:1.5px solid var(--warn-border);color:var(--warn-ink);
+    border-radius:26px;padding:clamp(20px,4vw,30px);box-shadow:var(--shadow);
+    -webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4)}
+  .warn h2{font-size:clamp(23px,4vw,30px);display:flex;gap:12px;align-items:flex-start}
+  .warn h2 svg{flex:none;margin-top:4px}
+  .warn p{margin:0 0 12px;max-width:52em}
+  .warn p:last-child{margin-bottom:0}
+  .no-list{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .no-list span{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.45);border:1px solid var(--warn-border);
+    border-radius:999px;padding:7px 14px;font-weight:700;font-size:14.5px}
+  .no-list span::before{content:"✕";font-weight:800}
+  .bundle-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 4px}
+  .bundle-row .bundle{background:rgba(255,255,255,.55);border:1px dashed var(--warn-border);border-radius:14px;
+    padding:11px 15px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:15px;font-weight:650;word-break:break-all}
+  .copy-btn{min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid var(--warn-border);
+    background:rgba(255,255,255,.65);color:#4a3800;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bundle-row .bundle,:root:not([data-theme="light"]) .copy-btn,:root:not([data-theme="light"]) .no-list span{background:rgba(0,0,0,.28);color:var(--warn-ink)}}
+  :root[data-theme="dark"] .bundle-row .bundle,:root[data-theme="dark"] .copy-btn,:root[data-theme="dark"] .no-list span{background:rgba(0,0,0,.28);color:var(--warn-ink)}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card p{margin:0;color:var(--muted);font-size:15.5px}
+  .card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;
+    background:var(--accent-soft);color:var(--accent)}
+
+  .table-wrap{overflow:hidden;border-radius:26px}
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  th,td{text-align:left;padding:15px 20px;vertical-align:top}
+  thead th{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);border-bottom:1px solid var(--line)}
+  tbody tr+tr td{border-top:1px solid var(--line)}
+  td:first-child{font-weight:730;white-space:nowrap}
+  td .note{color:var(--muted);font-size:14.5px}
+  .callout{margin-top:16px;border-radius:20px;padding:17px 20px;background:var(--accent-soft);border:1px solid var(--line)}
+  .callout p{margin:0}
+
+  .checker{margin-top:20px}
+  .checker-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end}
+  label{display:block;font-weight:700;font-size:15px;margin-bottom:7px}
+  label small{display:block;font-weight:550;color:var(--faint);font-size:13px;margin-top:1px}
+  input[type="text"]{width:100%;min-height:52px;padding:12px 16px;border-radius:15px;border:1.5px solid var(--line);
+    background:var(--glass-strong);color:var(--ink);font:inherit;font-size:16px}
+  input[type="text"]::placeholder{color:var(--faint)}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .presets button{min-height:44px;padding:9px 15px;border-radius:999px;border:1px solid var(--border);background:var(--glass);
+    color:var(--muted);font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+  .presets button:hover{color:var(--ink);background:var(--accent-soft)}
+  .result{margin-top:18px;border-radius:20px;padding:18px 20px;display:none;border:1.5px solid}
+  .result.show{display:block}
+  .result h3{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .result .badge{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:800;flex:none;color:#fff}
+  .result p{margin:0}
+  .result.ok{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-ink)}
+  .result.ok .badge{background:#0d9d63}
+  .result.bad{background:var(--bad-bg);border-color:var(--bad-border);color:var(--bad-ink)}
+  .result.bad .badge{background:#d92d55}
+  .result.amber{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber-ink)}
+  .result.amber .badge{background:#d99a06}
+
+  .checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .checklist li{display:flex;gap:13px;align-items:flex-start}
+  .checklist .tick{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:grid;place-items:center;font-weight:800;margin-top:2px}
+  .checklist p{margin:0;color:var(--muted);font-size:15.5px}
+  .checklist p b{color:var(--ink)}
+
+  ol.steps{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;gap:16px}
+  ol.steps>li{counter-increment:step;display:grid;grid-template-columns:54px 1fr;gap:18px}
+  ol.steps>li::before{content:counter(step);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+    font-size:21px;font-weight:800;color:var(--accent-ink);background:linear-gradient(145deg,var(--accent),var(--pink));
+    box-shadow:0 10px 22px rgba(220,90,10,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+  ol.steps .step-body{min-width:0;padding-top:4px}
+  ol.steps p{margin:0 0 10px;color:var(--muted);max-width:50em}
+  ol.steps p:last-child{margin-bottom:0}
+  .path{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--code-bg);border-radius:11px;
+    padding:7px 12px;font-size:14.5px;font-weight:650;color:var(--ink);margin:2px 0 10px}
+  .path i{font-style:normal;color:var(--faint)}
+  .success{border-radius:18px;padding:16px 19px;background:var(--ok-bg);border:1.5px solid var(--ok-border);color:var(--ok-ink);margin-top:6px}
+  .success p{color:inherit;margin:0}
+
+  details{border-top:1px solid var(--line)}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;min-height:58px;padding:14px 4px;
+    font-weight:720;font-size:16.5px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:var(--accent-soft);color:var(--accent);font-size:21px;font-weight:700;transition:transform .25s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details .answer{padding:0 4px 20px;color:var(--muted);max-width:52em}
+  details .answer p{margin:0 0 10px}
+  details .answer p:last-child{margin-bottom:0}
+
+  footer{max-width:1060px;margin:46px auto 0;padding:26px 18px 40px;border-top:1px solid var(--line);
+    color:var(--faint);font-size:14.5px}
+  footer p{margin:0 0 8px;max-width:56em}
+
+  nav.tabbar{display:flex;gap:4px;padding:4px;background:var(--code-bg);
+    border:1px solid var(--line);border-radius:999px}
+  nav.tabbar button{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:46px;padding:10px 12px;border-radius:999px;border:0;background:transparent;color:var(--muted);
+    font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;
+    transition:background-color .2s,color .2s,box-shadow .2s}
+  nav.tabbar button svg{width:18px;height:18px;flex:none}
+  nav.tabbar button:hover{background:var(--accent-soft);color:var(--ink)}
+  nav.tabbar button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);
+    box-shadow:0 4px 14px rgba(194,65,12,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+  .panel[hidden]{display:none}
+  .panel>section:first-child{margin-top:26px}
+
+  .dl-card{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+  .dl-icon{width:76px;height:76px;border-radius:20px;display:grid;place-items:center;color:#fff;flex:none;
+    background:linear-gradient(140deg,#f95d01,#e8590c 58%,#ffab73);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 28px rgba(220,90,10,.35)}
+  .dl-card h3{font-size:21px}
+  .dl-card p{margin:0;color:var(--muted);font-size:15.5px;max-width:42em}
+  .dl-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .dl-meta span{background:var(--accent-soft);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--ink)}
+  .dl-btn{white-space:nowrap}
+  .version-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .version-card{display:flex;flex-direction:column}
+  .v-head{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+  .v-icon{width:44px;height:44px;border-radius:13px;flex:none;display:block;object-fit:cover;
+    box-shadow:0 10px 20px rgba(220,90,10,.3)}
+  .v-head h3{font-size:18.5px;line-height:1.3}
+  .v-meta{margin:0 0 20px;display:grid;gap:13px}
+  .v-meta dt{font-size:12.5px;font-weight:750;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);margin-bottom:3px}
+  .v-meta dd{margin:0;font-size:15.5px;color:var(--muted)}
+  .v-meta dd.ph{border:1.5px dashed var(--line);border-radius:12px;padding:9px 13px;color:var(--faint);font-style:italic}
+  .version-card .dl-btn{margin-top:auto;width:100%}
+  .version-card .dl-btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+  .version-card.recommended{border:2px solid var(--accent)}
+  .v-tag{display:inline-block;margin-top:4px;background:var(--accent-soft);color:var(--ink);
+    border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:750}
+  .v-tag.rec{background:var(--accent);color:var(--accent-ink)}
+  .sha code{font-size:11.5px;word-break:break-all}
+  .sha .copy-btn{min-height:38px;padding:6px 14px;font-size:13.5px;margin-top:8px}
+  .result ul{margin:10px 0 0;padding:0;list-style:none}
+  .result li{margin:5px 0;font-weight:620}
+  .result .rec{margin-top:11px;font-weight:760}
+  .result .note-line{margin-top:8px;font-size:15px}
+  @media (max-width:900px){.version-grid{grid-template-columns:1fr}}
+
+  .search-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+  .err-results{display:grid;gap:14px;margin-top:18px}
+  .err-card{border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:var(--glass-strong)}
+  .err-card h3{margin-bottom:4px}
+  .err-card p{margin:0 0 8px;color:var(--muted);font-size:15.5px}
+  .err-card p:last-child{margin-bottom:0}
+  .err-card .fix b{color:var(--ink)}
+  .no-match{border:1.5px dashed var(--line);border-radius:20px;padding:20px;color:var(--muted);text-align:center}
+  .match-count{margin:16px 0 0;font-weight:700;font-size:14.5px;color:var(--faint)}
+
+  fieldset.diag-q{border:0;margin:0;padding:18px 0;border-top:1px solid var(--line)}
+  fieldset.diag-q:first-of-type{border-top:0;padding-top:4px}
+  fieldset.diag-q legend{font-weight:730;font-size:16.5px;padding:0;float:left;width:100%;margin-bottom:12px}
+  .options{display:flex;flex-wrap:wrap;gap:9px;clear:both}
+  .options label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 16px;margin:0;
+    border:1.5px solid var(--line);border-radius:999px;background:var(--glass-strong);cursor:pointer;
+    font-size:15px;font-weight:620;color:var(--muted)}
+  .options label:has(input:checked){background:var(--accent);border-color:transparent;color:var(--accent-ink)}
+  .options input{width:17px;height:17px;accent-color:var(--accent);margin:0;flex:none}
+  .options label:has(input:checked) input{accent-color:#fff}
+  .diag-result{margin-top:20px;border-radius:20px;padding:20px;display:none;border:1.5px solid var(--warn-border);
+    background:var(--warn-bg);color:var(--warn-ink)}
+  .diag-result.show{display:block}
+  .diag-result h3{margin-bottom:6px}
+  .diag-result p{margin:0 0 10px}
+  .diag-result ol{margin:0;padding-left:22px}
+  .diag-result li{margin-bottom:6px}
+  .diag-result li:last-child{margin-bottom:0}
+
+  @media (max-width:820px){
+    .dl-card{grid-template-columns:auto 1fr}
+    .dl-btn{grid-column:1/-1;width:100%}
+    .search-row{grid-template-columns:1fr}
+    .search-row .btn{width:100%}
+    header{padding:calc(8px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px))}
+    .navbar{border-radius:24px;padding:8px 8px 10px}
+    .header-inner{gap:10px;padding:0 2px 8px}
+    .brand{gap:8px}
+    .brand-icon{width:36px;height:36px;border-radius:10px}
+    .brand b{font-size:18px}
+    .controls{gap:6px}
+    .lang-toggle button{font-size:13px;padding:6px 8px}
+    nav.tabbar{border-radius:22px}
+    nav.tabbar button{flex-direction:column;font-size:13px;gap:3px;padding:7px 2px;min-height:54px;line-height:1.15;border-radius:18px}
+  }
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;gap:26px;padding-top:26px}
+    .cards{grid-template-columns:1fr}
+    .checklist{grid-template-columns:1fr}
+    .checker-grid{grid-template-columns:1fr}
+    .checker-grid .btn{width:100%}
+    th,td{padding:13px 15px}
+    td:first-child{white-space:normal}
+    .note-col{display:none}
+    ol.steps>li{grid-template-columns:44px 1fr;gap:14px}
+    ol.steps>li::before{width:44px;height:44px;font-size:18px}
+    .brand .brand-text span{display:none}
+  }
+  @media (max-width:355px){
+    .lang-full{display:none}
+    .lang-short{display:inline}
+    .lang-toggle button{padding:6px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+
+  /* --- systematic layout additions --- */
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  .sec-num{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;align-self:center;
+    background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:17px}
+  .lead,.sub{max-width:70ch}
+  .start-strip{margin-top:26px}
+  .start-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+  .start-step{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:20px;
+    padding:16px;background:var(--glass-strong);min-height:44px}
+  .start-step:hover{border-color:var(--accent)}
+  .start-step .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;
+    color:var(--accent-ink);background:var(--accent);margin-bottom:10px}
+  .start-step b{display:block;font-size:16px;line-height:1.35;margin-bottom:4px}
+  .start-step span{color:var(--muted);font-size:14px;line-height:1.45;display:block}
+  .glossary{margin-top:16px}
+  .glossary dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+  .glossary dt{font-weight:750}
+  .glossary dd{margin:2px 0 0;color:var(--muted);font-size:15px}
+  .v-tag.rec{background:#0d9d63;color:#fff}
+  .v-tag.beta{background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber-border)}
+  .version-card.recommended{border-color:#0d9d63}
+  table.compare td:first-child{white-space:normal;color:var(--faint);font-size:13px;text-transform:uppercase;letter-spacing:.06em;width:19%}
+  table.compare th.vcol{font-size:17px;text-transform:none;letter-spacing:0;color:var(--ink)}
+  table.compare td.flip{background:var(--ok-bg);color:var(--ok-ink);font-weight:700;border-radius:0}
+  table.compare td.keep{font-weight:650}
+  .phase{margin-top:18px;scroll-margin-top:var(--anchor-offset)}
+  .phase .goal{color:var(--muted);margin:0 0 14px;max-width:70ch}
+  .phase ol,.phase ul{margin:0;padding-left:22px;color:var(--muted);max-width:70ch}
+  .phase li{margin-bottom:8px}
+  .phase li b{color:var(--ink)}
+  .done{margin-top:16px;border-radius:16px;padding:13px 17px;background:var(--ok-bg);border:1.5px solid var(--ok-border);color:var(--ok-ink);font-weight:620}
+  .phase-nav{position:sticky;top:var(--nav-offset);z-index:40;display:flex;flex-wrap:wrap;gap:4px;padding:6px;
+    border-radius:26px;margin-top:20px;background:var(--header-bg);border:1px solid var(--border);
+    box-shadow:0 10px 28px rgba(90,45,8,.12),inset 0 1px 0 rgba(255,255,255,.35);
+    -webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
+  .phase-nav a{flex:1 1 auto;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:700;
+    padding:9px 12px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;
+    text-align:center;border-radius:999px;transition:background-color .2s,color .2s}
+  .phase-nav a:hover{color:var(--ink);background:var(--accent-soft)}
+  .sign-table{margin:0 0 16px}
+  .stage-head{display:flex;align-items:center;gap:11px;margin:26px 0 4px}
+  .stage-head .n{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;
+    background:var(--accent-soft);color:var(--accent);flex:none}
+  .stage-head h3{margin:0;font-size:18px}
+  .err-card .avoid{color:var(--faint);font-size:14.5px}
+  @media (max-width:900px){.start-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:820px){
+    .phase-nav a{flex:0 1 calc(33.333% - 3px);font-size:13px;padding:8px 6px;line-height:1.2}
+    .glossary dl{grid-template-columns:1fr}
+    table.compare thead{display:none}
+    table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+    table.compare tr{padding:12px 16px;border-top:1px solid var(--line)}
+    table.compare tr:first-child{border-top:0}
+    table.compare td{border:0!important;padding:5px 0}
+    table.compare td:first-child{width:auto;padding-bottom:2px}
+    table.compare td[data-v]::before{content:attr(data-v)" — ";font-weight:800;color:var(--ink)}
+  }
+  @media (max-width:560px){.start-grid{grid-template-columns:1fr}}
+
+  /* --- vertical rail nav (desktop) / top bar (mobile) --- */
+  .result .rec-dl{margin-top:16px;padding-top:16px;border-top:1px solid currentColor}
+  .result .rec-dl-btn{min-height:52px;font-size:16.5px}
+  .result .rec-file{margin-top:10px;font-size:14.5px;font-weight:620;word-break:break-all}
+  .result .rec-notes-title{margin-top:14px;font-weight:780}
+  .result ul.rec-notes{margin:6px 0 0;padding-left:20px;list-style:disc}
+  .result ul.rec-notes li{margin:4px 0;font-weight:560}
+  .result .also-dl{margin-top:16px;font-size:15px}
+  .result .also-dl p{font-weight:730;margin-bottom:6px}
+  .result .also-dl ul{margin:0;padding:0;list-style:none}
+  .result .also-dl li{margin:7px 0;font-weight:560}
+  .result .also-dl a{font-weight:780}
+  @media (min-width:901px){
+    :root{--nav-offset:20px;--anchor-offset:92px;--rail-w:214px}
+    body{padding-left:calc(18px + var(--rail-w) + 8px)}
+    header{position:fixed;left:18px;top:18px;bottom:18px;width:var(--rail-w);
+      max-width:none;margin:0;padding:0}
+    .navbar{height:100%;display:flex;flex-direction:column;padding:18px 12px 14px;
+      border-radius:28px;overflow-y:auto}
+    .header-inner{display:contents}
+    .brand{order:1;margin:0;padding:2px 6px 4px}
+    nav.tabbar{order:2;flex-direction:column;gap:4px;margin-top:20px;border-radius:22px}
+    nav.tabbar button{flex:none;justify-content:flex-start;min-height:52px;
+      padding:11px 15px;border-radius:17px;font-size:15.5px;text-align:left}
+    nav.tabbar button svg{width:19px;height:19px}
+    .controls{order:3;margin-top:auto;padding-top:18px}
+    .lang-toggle{flex:1}
+    .lang-toggle button{flex:1;padding:6px 4px}
+    .lang-full{display:none}
+    .lang-short{display:inline}
+    main{padding-top:6px}
+    .hero{padding-top:30px}
+  }
+
+  /* --- compact phone layout (<=900px; desktop rail above stays as-is) --- */
+  @media (max-width:900px){
+    html{scroll-padding-bottom:130px}
+    body{font-size:16px;line-height:1.55}
+    header{padding:calc(6px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px))}
+    .navbar{border-radius:20px;padding:7px 8px}
+    .header-inner{gap:8px;padding:0 2px 7px}
+    .brand{gap:8px;min-height:0}
+    .brand-icon{width:30px;height:30px;border-radius:9px}
+    .brand b{font-size:17px}
+    .brand .brand-text span{display:none}
+    .controls{gap:6px}
+    .lang-full{display:none}
+    .lang-short{display:inline}
+    .lang-toggle{padding:2px}
+    .lang-toggle button{font-size:13px;font-weight:700;min-height:30px;padding:4px 13px}
+    .theme-btn{width:36px;height:36px}
+    .theme-btn svg{width:18px;height:18px}
+    nav.tabbar{border-radius:999px;padding:3px;gap:3px}
+    nav.tabbar button{flex-direction:row;min-height:38px;padding:7px 4px;gap:6px;
+      font-size:clamp(12.5px,3.6vw,14px);line-height:1.15;border-radius:999px}
+    nav.tabbar button svg{width:16px;height:16px}
+    main{padding:2px 14px 24px}
+    section{margin-top:26px}
+    .panel>section:first-child{margin-top:20px}
+    .hero{gap:22px;padding:18px 0 2px}
+    .pill{font-size:12.5px;padding:6px 11px;gap:7px}
+    h1{font-size:clamp(34px,9.5vw,40px);line-height:1.1;margin:12px 0 12px}
+    h2{font-size:24px;line-height:1.22}
+    h3{font-size:17.5px}
+    .lead{font-size:16.5px;line-height:1.55;margin-bottom:18px}
+    .sub{margin-bottom:16px}
+    .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .cta-row .btn{min-height:47px;padding:10px 8px;font-size:clamp(13.5px,3.7vw,15px);text-align:center;line-height:1.25}
+    .cta-row .btn.primary{grid-column:1/-1}
+    .chips{gap:6px;margin-top:16px}
+    .chip{font-size:13px;padding:6px 11px}
+    .phone{width:min(238px,68vw);border-radius:38px;padding:8px}
+    .phone img{border-radius:31px}
+    .shot-cap{font-size:13px}
+    .glass{border-radius:20px}
+    .pad{padding:18px 16px}
+    .sec-head{gap:10px}
+    .sec-num{width:32px;height:32px;border-radius:10px;font-size:15px}
+    .start-strip{margin-top:20px}
+    .start-grid{grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .start-step{padding:13px;border-radius:16px}
+    .start-step .n{width:27px;height:27px;font-size:14px;margin-bottom:8px}
+    .start-step b{font-size:14.5px}
+    .start-step span{font-size:13px}
+    .warn{margin-top:22px;border-radius:20px;padding:18px 16px}
+    .warn h2{font-size:21px}
+    .card p,.dl-card p,.err-card p,.checklist p{font-size:15px}
+    .card .ic{width:40px;height:40px;border-radius:12px;margin-bottom:11px}
+    table{font-size:15px}
+    th,td{padding:11px 14px}
+    table.compare tr{padding:11px 14px}
+    .callout{padding:14px 16px;border-radius:16px}
+    input[type="text"]{min-height:48px;padding:11px 14px}
+    .presets{gap:6px;margin-top:13px}
+    .presets button{min-height:40px;padding:8px 13px;font-size:13.5px}
+    .result{padding:16px;border-radius:16px}
+    .result .rec-dl-btn{min-height:48px;font-size:15.5px;width:100%}
+    .checklist{gap:12px}
+    .checklist .tick{width:26px;height:26px;font-size:14px}
+    ol.steps{gap:14px}
+    ol.steps>li{grid-template-columns:38px 1fr;gap:12px}
+    ol.steps>li::before{width:38px;height:38px;font-size:16px}
+    .path{font-size:13.5px;padding:6px 10px}
+    .success{padding:13px 15px;border-radius:15px}
+    summary{min-height:52px;padding:12px 2px;font-size:15.5px;gap:10px}
+    summary::after{width:30px;height:30px;font-size:19px}
+    details .answer{padding:0 2px 16px}
+    .dl-card{gap:14px}
+    .dl-icon{width:56px;height:56px;border-radius:16px}
+    .dl-card h3{font-size:19px}
+    .v-head{gap:11px;margin-bottom:13px}
+    .v-icon{width:40px;height:40px;border-radius:12px}
+    .v-head h3{font-size:17.5px}
+    .v-meta{gap:11px;margin-bottom:16px}
+    .v-meta dd{font-size:15px}
+    .err-card{padding:15px 16px;border-radius:16px}
+    .options{gap:7px}
+    .options label{min-height:42px;padding:8px 13px;font-size:14.5px}
+    fieldset.diag-q{padding:15px 0}
+    fieldset.diag-q legend{font-size:15.5px;margin-bottom:10px}
+    .diag-result{padding:16px;border-radius:16px}
+    .phase{margin-top:14px}
+    .done{padding:12px 14px;border-radius:14px}
+    .phase-nav{gap:3px;padding:5px;border-radius:20px;margin-top:16px}
+    .phase-nav a{flex:1 1 calc(25% - 3px);font-size:12.5px;padding:7px 4px;min-height:38px;line-height:1.15}
+    .stage-head{margin:22px 0 4px}
+    .stage-head h3{font-size:17px}
+    .search-row{gap:10px}
+    footer{margin-top:34px;padding:22px 14px calc(118px + env(safe-area-inset-bottom,0px));font-size:14px}
+  }
+  @media (max-width:380px){
+    .start-grid{grid-template-columns:1fr}
+    nav.tabbar button{gap:5px}
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i></div>
+
+<header id="siteHeader">
+  <div class="navbar">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="3105">
+      <img class="brand-icon" src="assets/3105-icon.png" alt="" width="40" height="40" />
+      <span class="brand-text"><b>3105</b><span data-i18n="brandSub">Install guide</span></span>
+    </a>
+    <div class="controls">
+      <div class="lang-toggle" role="group" aria-label="Language / Ngôn ngữ">
+        <button type="button" id="langVi" aria-pressed="true" aria-label="Tiếng Việt"><span class="lang-full">Tiếng Việt</span><span class="lang-short" aria-hidden="true">VI</span></button>
+        <button type="button" id="langEn" aria-pressed="false" aria-label="English"><span class="lang-full">English</span><span class="lang-short" aria-hidden="true">EN</span></button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" data-icon="moon" aria-label="Chuyển chế độ tối / sáng"><svg class="ic-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg><svg class="ic-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg></button>
+    </div>
+  </div>
+  <nav class="tabbar" role="tablist" aria-label="Tabs">
+    <button type="button" role="tab" id="tab-download" aria-controls="panel-download" aria-selected="true" data-tab="download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg><span data-i18n="tabDownload">Download</span></button>
+    <button type="button" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" data-tab="guide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span data-i18n="tabGuide">Guide</span></button>
+    <button type="button" role="tab" id="tab-errors" aria-controls="panel-errors" aria-selected="false" data-tab="errors"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.8-4.8"/></svg><span data-i18n="tabErrors">Check errors</span></button>
+  </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div>
+      <span class="pill"><i></i><span data-i18n="heroPill">iPhone &amp; iPad · iOS 16+ · 17 · 18 · 26 · 27</span></span>
+      <h1 data-i18n="heroTitle">Install 3105 <span class="grad">the right way</span></h1>
+      <p class="lead" data-i18n="heroLead">3105 is a content hub and manager for patches, app data, dialer themes and PosterBoard wallpapers. This guide walks you through installing it — including the one signing rule that decides whether it actually works.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#download" data-tab-link="download" data-scroll-to="compatibility" data-focus="verInput" data-i18n="heroCtaCheck">Check my iOS version</a>
+        <a class="btn" href="#guide" data-tab-link="guide" data-scroll-to="phase-0" data-i18n="heroCtaSteps">Go to the steps</a>
+        <a class="btn" href="#errors" data-tab-link="errors" data-scroll-to="errors" data-i18n="heroCtaErrors">Check errors</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><code>.3105</code> <span data-i18n="chipPatches">patches</span></span>
+        <span class="chip" data-i18n="chipData">App + App Group data</span>
+        <span class="chip"><code>.3105pass</code> <span data-i18n="chipDialer">dialer themes</span></span>
+        <span class="chip"><code>.tendies</code> <span data-i18n="chipWall">wallpapers</span></span>
+      </div>
+    </div>
+    <figure class="phone-wrap">
+      <div class="phone"><img src="assets/3105-screenshot.jpg" width="600" height="1217" data-i18n-alt="shotAlt" alt="Screenshot of the 3105 app Home screen in dark mode, showing wallpaper packages and the Home, Sources, Installed, Files and Search tabs" /></div>
+      <figcaption class="shot-cap" data-i18n="shotCaption">3105 interface — Home screen</figcaption>
+    </figure>
+  </div>
+
+  <section class="glass pad start-strip" aria-label="Start here">
+    <div class="sec-head"><span class="sec-num" aria-hidden="true">→</span><h2 data-i18n="startTitle">Start here — 4 steps, in order</h2></div>
+    <div class="start-grid">
+      <a class="start-step" href="#download" data-tab-link="download" data-scroll-to="compatibility" data-focus="verInput"><span class="n">1</span><b data-i18n="start1T">Check your iOS version + build</b><span data-i18n="start1D">Settings → General → About. Tap the version row to see the build number.</span></a>
+      <a class="start-step" href="#download" data-tab-link="download" data-scroll-to="versions"><span class="n">2</span><b data-i18n="start2T">Pick the version that fits</b><span data-i18n="start2D">The checker recommends one of 3.0.1 / 2.3 beta / 2.0 — download that IPA.</span></a>
+      <a class="start-step" href="#guide" data-tab-link="guide" data-scroll-to="phase-3"><span class="n">3</span><b data-i18n="start3T">Sign it correctly for that version</b><span data-i18n="start3D">Enterprise certificate, and the Bundle ID rule flips: keep it on 2.0/2.3, change it on 3.0.1.</span></a>
+      <a class="start-step" href="#guide" data-tab-link="guide" data-scroll-to="phase-4"><span class="n">4</span><b data-i18n="start4T">Install, trust, verify</b><span data-i18n="start4D">Success = the Application / App Group lists actually show your apps, not just an icon.</span></a>
+    </div>
+    <div class="glossary">
+      <details>
+        <summary data-i18n="glossTitle">Terms used in this guide</summary>
+        <div class="answer">
+          <p data-i18n="glossIntro">Each term is defined once here; the rest of the guide uses them with exactly these meanings.</p>
+          <dl>
+            <div><dt data-i18n="gVersion">Version</dt><dd data-i18n="gVersionD">One of the three circulating builds: 3.0.1 (latest), 2.3 beta, 2.0. Each covers its own iOS range.</dd></div>
+            <div><dt data-i18n="gMech">Mechanism</dt><dd data-i18n="gMechD">How a version reaches app containers: hotd0g (3.0.1), Airlift and worse_query (2.3, by iOS range), kernel exploit (2.0/2.3 on iOS 17–18).</dd></div>
+            <div><dt data-i18n="gCert">Enterprise certificate</dt><dd data-i18n="gCertD">A certificate + provisioning profile you are authorized to use, imported into a signing tool (e.g. ESign). A free Apple ID cannot grant the access 3105 needs.</dd></div>
+            <div><dt data-i18n="gBundle">Bundle ID</dt><dd data-i18n="gBundleD">The app's identifier set at signing time. 2.0/2.3: keep <code>com.apple.mobile.MobileHouseArrest</code>. 3.0.1: change it to your certificate/profile's App ID.</dd></div>
+            <div><dt data-i18n="gAppGroup">App Group</dt><dd data-i18n="gAppGroupD">An entitlement your certificate/profile must include for 2.3's worse_query range (iOS 26.0–27.3 beta 1).</dd></div>
+            <div><dt data-i18n="gIcloud">iCloud Drive</dt><dd data-i18n="gIcloudD">Must be turned ON before first launch of 3.0.1.</dd></div>
+            <div><dt data-i18n="gBlob">blobswap</dt><dd data-i18n="gBlobD">Lets several hotd0g apps (like 3.0.1) be installed side by side.</dd></div>
+            <div><dt data-i18n="gUnsigned">Unsigned IPA</dt><dd data-i18n="gUnsignedD">The downloadable file as-is. It will not install until you sign it — that is expected, not a broken file.</dd></div>
+          </dl>
+        </div>
+      </details>
+    </div>
+  </section>
+
+
+  <div class="panel" role="tabpanel" id="panel-download" aria-labelledby="tab-download">
+  <section id="compatibility">
+    <div class="sec-head"><span class="sec-num">1</span><h2 data-i18n="dlS1Title">Which version should you pick?</h2></div>
+    <p class="sub" data-i18n="dlS1Lead">Three versions are in circulation and GitHub isn't kept up to date. Enter your iOS version (and build for iOS 27 betas) — the checker recommends a version and lists every version that supports your iOS. Find both in <strong>Settings → General → About</strong>; tap the version row to reveal the build number, e.g. 27.0 (24A5390f).</p>
+<div class="glass pad checker">
+      <h3 data-i18n="checkerTitle">Which version should I pick?</h3>
+      <p class="sub" style="margin-bottom:18px" data-i18n="checkerLead">Enter your iOS version (and build number for iOS 27 betas) — the checker says which of 3.0.1 / 2.3 / 2.0 support it.</p>
+      <div class="checker-grid">
+        <div>
+          <label for="verInput"><span data-i18n="checkerVerLabel">iOS version</span><small data-i18n="checkerVerHint">e.g. 26.2, 18.7.5 or 27.4</small></label>
+          <input type="text" id="verInput" inputmode="decimal" autocomplete="off" placeholder="26.2" />
+        </div>
+        <div>
+          <label for="buildInput"><span data-i18n="checkerBuildLabel">Build number</span><small data-i18n="checkerBuildHint">For iOS 27 betas — e.g. 24A5390f</small></label>
+          <input type="text" id="buildInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="24A5390f" />
+        </div>
+        <button type="button" class="btn primary" id="checkBtn" data-i18n="checkerBtn">Check</button>
+      </div>
+      <div class="presets" id="presets" aria-label="Examples"></div>
+      <div class="result" id="result" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="sec-head"><span class="sec-num">2</span><h2 data-i18n="dlS2Title">The three versions, side by side</h2></div>
+    <p class="sub" data-i18n="dlS2Lead">Same criteria for every version. Note the Bundle ID row: <strong>3.0.1 is the opposite of 2.0/2.3</strong> — that single rule decides whether the app works.</p>
+
+    <div class="glass table-wrap">
+      <table class="compare">
+        <thead><tr>
+          <th scope="col" data-i18n="cmpCrit">Criterion</th>
+          <th scope="col" class="vcol">3.0.1</th>
+          <th scope="col" class="vcol">2.3 beta</th>
+          <th scope="col" class="vcol">2.0</th>
+        </tr></thead>
+        <tbody>
+          <tr><td data-i18n="cmpStatus">Status</td>
+            <td data-v="3.0.1"><span class="v-tag rec" data-i18n="v301Tag">Latest · Recommended</span></td>
+            <td data-v="2.3 beta"><span class="v-tag beta" data-i18n="v23Tag">Beta</span></td>
+            <td data-v="2.0"><span class="v-tag" data-i18n="v20Tag">Original ranges</span></td></tr>
+          <tr><td data-i18n="cmpIos">Supported iOS</td>
+            <td data-v="3.0.1" data-i18n="c301Ios"><strong>16 and later</strong> · 27.4 beta 1 not tested yet</td>
+            <td data-v="2.3 beta" data-i18n="c23Ios">17.0–18.7.1 · <strong>18.7.2–18.7.10</strong> · <strong>26.0–27.2.1 / 27.3 beta 1</strong></td>
+            <td data-v="2.0" data-i18n="c20Ios">17.0–18.7.1 · 26.0–26.6.1 · 27 Beta 1–4 / Public Beta 1–2</td></tr>
+          <tr><td data-i18n="cmpMech">Mechanism</td>
+            <td data-v="3.0.1" data-i18n="c301Mech"><strong>hotd0g</strong> · blobswap for several hotd0g apps</td>
+            <td data-v="2.3 beta" data-i18n="c23Mech"><strong>Airlift</strong> on 18.7.2–18.7.10 · <strong>worse_query</strong> on 26.0–27.3 beta 1</td>
+            <td data-v="2.0" data-i18n="c20Mech">Kernel exploit on 17–18, started manually in the app</td></tr>
+          <tr><td data-i18n="cmpBundle">Bundle ID rule</td>
+            <td data-v="3.0.1" class="flip" data-i18n="c301Bundle">↻ CHANGE it to your certificate/profile's App ID</td>
+            <td data-v="2.3 beta" class="keep" data-i18n="c23Bundle">= KEEP <code>com.apple.mobile.MobileHouseArrest</code></td>
+            <td data-v="2.0" class="keep" data-i18n="c20Bundle">= KEEP <code>com.apple.mobile.MobileHouseArrest</code> — never change it</td></tr>
+          <tr><td data-i18n="cmpSpecial">Special requirements</td>
+            <td data-v="3.0.1" data-i18n="c301Special"><strong>iCloud Drive ON</strong> before first launch</td>
+            <td data-v="2.3 beta" data-i18n="c23Special"><strong>App Group</strong> entitlement for the worse_query range (iOS 26+)</td>
+            <td data-v="2.0" data-i18n="c20Special">Enterprise certificate only</td></tr>
+          <tr><td data-i18n="cmpRoute">Install route</td>
+            <td data-v="3.0.1" data-i18n="c301Route">Sign with an enterprise certificate</td>
+            <td data-v="2.3 beta" data-i18n="c23Route">Sign with an enterprise certificate</td>
+            <td data-v="2.0" data-i18n="c20Route"><strong>✕ Cannot install via SideStore</strong></td></tr>
+          <tr><td data-i18n="cmpFile">File</td>
+            <td data-v="3.0.1" data-i18n="v301FileMeta">5.3 MB · build 18 · unsigned · bundle ID in file: com.yangjiii.3105</td>
+            <td data-v="2.3 beta" data-i18n="v23FileMeta">8.1 MB · build 17 · unsigned</td>
+            <td data-v="2.0" data-i18n="v20FileMeta">4.4 MB · build 8 · unsigned</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <section id="versions">
+    <div class="sec-head"><span class="sec-num">3</span><h2 data-i18n="dlS3Title">Download</h2></div>
+    <p class="sub" data-i18n="dlS3Lead">All three files are <strong>unsigned</strong> — sign before installing (Guide, Phase 3). Verify the SHA-256 on the card matches your file. The <a href="https://github.com/YangJiiii/3105" target="_blank" rel="noopener">official GitHub repo</a> is the original source and credits, but it may not carry the latest build.</p>
+<div class="version-grid">
+      <article class="glass pad version-card recommended">
+        <div class="v-head"><img class="v-icon" src="assets/3105-icon.png" alt="" width="44" height="44" loading="lazy" /><div><h3>3105 3.0.1</h3><span class="v-tag rec" data-i18n="v301Tag">Latest · Recommended</span></div></div>
+        <dl class="v-meta">
+          <div><dt data-i18n="lblIos">Supported iOS</dt><dd data-i18n="v301Ios">iOS <strong>16 and later</strong>. iOS 27.4 beta 1 hasn't been tested yet — untested, not confirmed unsupported.</dd></div>
+          <div><dt data-i18n="lblMech">Mechanism</dt><dd data-i18n="v301Mech">Uses <strong>hotd0g</strong>. With <strong>blobswap</strong> you can install several hotd0g apps side by side.</dd></div>
+          <div><dt data-i18n="lblSign">Signing</dt><dd data-i18n="v301Sign"><strong>Change the bundle ID to your certificate/profile's App ID</strong> when signing — the opposite rule from 2.0/2.3. Also turn <strong>iCloud Drive ON</strong> before first launch.</dd></div>
+          <div><dt data-i18n="lblFile">File</dt><dd><code>3105-3.0.1-build18-onboard-revert-20261218.ipa</code><br><span data-i18n="v301FileMeta">5.3 MB · build 18 · unsigned · bundle ID in file: com.yangjiii.3105</span></dd></div>
+          <div><dt>SHA-256</dt><dd class="sha"><code>be44c112b962c1c66c13353a6cab2e2dfec52c1bf6ce12ac9660879701d54cb1</code><br><button type="button" class="copy-btn" data-copy="be44c112b962c1c66c13353a6cab2e2dfec52c1bf6ce12ac9660879701d54cb1" data-i18n="copySha">Copy SHA-256</button></dd></div>
+        </dl>
+        <a class="btn primary dl-btn" href="downloads/3105-3.0.1-build18-onboard-revert-20261218.ipa" download data-i18n="v301Dl">Download 3.0.1 (.ipa)</a>
+      </article>
+
+      <article class="glass pad version-card">
+        <div class="v-head"><img class="v-icon" src="assets/3105-icon.png" alt="" width="44" height="44" loading="lazy" /><div><h3>3105 2.3</h3><span class="v-tag beta" data-i18n="v23Tag">Beta</span></div></div>
+        <dl class="v-meta">
+          <div><dt data-i18n="lblIos2">Supported iOS</dt><dd data-i18n="v23Ios">iOS 17.0–18.7.1, plus <strong>18.7.2–18.7.10</strong> and <strong>26.0–27.2.1 / 27.3 beta 1</strong>.</dd></div>
+          <div><dt data-i18n="lblMech2">Mechanism</dt><dd data-i18n="v23Mech">Like 2.0, extended: <strong>Airlift</strong> on iOS 18.7.2–18.7.10; <strong>worse_query</strong> on iOS 26.0–27.3 beta 1.</dd></div>
+          <div><dt data-i18n="lblSign2">Signing</dt><dd data-i18n="v23Sign">Enterprise certificate; <strong>keep the bundle ID</strong> <code>com.apple.mobile.MobileHouseArrest</code>. For the worse_query range (iOS 26+) your certificate/profile must include the <strong>App Group</strong> entitlement.</dd></div>
+          <div><dt data-i18n="lblFile2">File</dt><dd><code>3105-2.3-beta1-build17-20261126-unsigned.ipa</code><br><span data-i18n="v23FileMeta">8.1 MB · build 17 · unsigned</span></dd></div>
+          <div><dt>SHA-256</dt><dd class="sha"><code>77bc2c928598fceca994420005026cb2f42b70ff80c678bc03b929e80094d9b1</code><br><button type="button" class="copy-btn" data-copy="77bc2c928598fceca994420005026cb2f42b70ff80c678bc03b929e80094d9b1" data-i18n="copySha2">Copy SHA-256</button></dd></div>
+        </dl>
+        <a class="btn primary dl-btn" href="downloads/3105-2.3-beta1-build17-20261126-unsigned.ipa" download data-i18n="v23Dl">Download 2.3 beta (.ipa)</a>
+      </article>
+
+      <article class="glass pad version-card">
+        <div class="v-head"><img class="v-icon" src="assets/3105-icon.png" alt="" width="44" height="44" loading="lazy" /><div><h3>3105 2.0</h3><span class="v-tag" data-i18n="v20Tag">Original ranges</span></div></div>
+        <dl class="v-meta">
+          <div><dt data-i18n="lblIos3">Supported iOS</dt><dd data-i18n="v20Ios">iOS 17.0–18.7.1 · 26.0–26.6.1 · 27 Developer Beta 1–4 / Public Beta 1–2.</dd></div>
+          <div><dt data-i18n="lblMech3">Mechanism</dt><dd data-i18n="v20Mech">Kernel exploit on iOS 17–18 — you start it manually in the app. iOS 27 beta builds: <code>24A5355q</code>, <code>24A5370h</code>, <code>24A5380h</code>, <code>24A5390f</code>.</dd></div>
+          <div><dt data-i18n="lblSign3">Signing</dt><dd data-i18n="v20Sign">Enterprise certificate only. <strong>Cannot install via SideStore</strong> and <strong>do not change the bundle ID</strong> — keep <code>com.apple.mobile.MobileHouseArrest</code>.</dd></div>
+          <div><dt data-i18n="lblFile3">File</dt><dd><code>3105-2.0-unsigned.ipa</code><br><span data-i18n="v20FileMeta">4.4 MB · build 8 · unsigned</span></dd></div>
+          <div><dt>SHA-256</dt><dd class="sha"><code>239cd9a10ad91bdd708bd84e1b75d6e8416a95d2b1e46e34e5e80cc58c324991</code><br><button type="button" class="copy-btn" data-copy="239cd9a10ad91bdd708bd84e1b75d6e8416a95d2b1e46e34e5e80cc58c324991" data-i18n="copySha3">Copy SHA-256</button></dd></div>
+        </dl>
+        <a class="btn primary dl-btn" href="downloads/3105-2.0-unsigned.ipa" download data-i18n="v20Dl">Download 2.0 (.ipa)</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="dl-checklist">
+    <div class="sec-head"><span class="sec-num">4</span><h2 data-i18n="dlS4Title">Before you download — checklist</h2></div>
+    <div class="glass pad">
+      <ul class="checklist">
+        <li><span class="tick" aria-hidden="true">✓</span><p data-i18n="dlCheck1"><b>Your iOS is covered</b> by the version you picked (step 1 above).</p></li>
+        <li><span class="tick" aria-hidden="true">✓</span><p data-i18n="dlCheck2"><b>A fresh backup</b> of your iPhone/iPad (iCloud or computer).</p></li>
+        <li><span class="tick" aria-hidden="true">✓</span><p data-i18n="dlCheck3"><b>An enterprise certificate you're authorized to use</b>, with its provisioning profile — plus <strong>App Group</strong> if you picked 2.3 for iOS 26+.</p></li>
+        <li><span class="tick" aria-hidden="true">✓</span><p data-i18n="dlCheck4"><b>iCloud Drive ON</b> if you picked 3.0.1.</p></li>
+      </ul>
+      <div class="callout"><p data-i18n="dlSourceNote"><strong>Avoid random re-uploads:</strong> IPA sites re-upload modified or outdated builds, sometimes pre-signed in ways that break 3105. Use the downloads above and verify SHA-256 before signing.</p></div>
+    </div>
+  </section>
+  </div>
+
+
+  <div class="panel" role="tabpanel" id="panel-guide" aria-labelledby="tab-guide" hidden>
+  <section id="what">
+    <h2 data-i18n="whatTitle">What 3105 is (and isn't)</h2>
+    <p class="sub" data-i18n="whatLead">Made by YangJiii, 3105 brings patch packages, an app-data browser, dialer themes and PosterBoard wallpapers into one native iOS app.</p>
+<div class="cards">
+      <div class="glass pad card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="8" y="8" width="8" height="8" rx="2"/></svg></div>
+        <h3 data-i18n="what1Title">Patches &amp; content</h3>
+        <p data-i18n="what1Body">Browse sources, install <code>.3105</code> patches, <code>.3105pass</code> dialer themes and <code>.tendies</code> wallpapers, and manage everything from the Installed library.</p>
+      </div>
+      <div class="glass pad card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <h3 data-i18n="what2Title">App data browser</h3>
+        <p data-i18n="what2Body">Open Application and App Group containers, preview and edit files, clean selected caches — on builds the project has verified.</p>
+      </div>
+      <div class="glass pad card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3 data-i18n="what3Title">Not a jailbreak</h3>
+        <p data-i18n="what3Body">No persistent jailbreak, bootstrap or daemon, and no code injection into other apps. It's still research software that uses device exploits — back up first, and only use it on your own device and data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <h2 data-i18n="guideTitle">Install, phase by phase</h2>
+    <p class="sub" data-i18n="guideLead">Seven phases, in order. Each phase states its goal and how you know it's done — don't move on until the check passes. About ten minutes if your certificate is ready.</p>
+    <nav class="phase-nav" aria-label="Phases">
+      <a href="#phase-0" data-i18n="navP0">0 · Choose</a><a href="#phase-1" data-i18n="navP1">1 · Check device</a><a href="#phase-2" data-i18n="navP2">2 · Prepare</a><a href="#phase-3" data-i18n="navP3">3 · Sign</a><a href="#phase-4" data-i18n="navP4">4 · Install + trust</a><a href="#phase-5" data-i18n="navP5">5 · Verify</a><a href="#phase-6" data-i18n="navP6">6 · First use</a>
+    </nav>
+
+    <div class="glass pad phase" id="phase-0">
+      <div class="sec-head"><span class="sec-num">0</span><h3 data-i18n="p0Title">Phase 0 — Choose your version</h3></div>
+      <p class="goal" data-i18n="p0Goal">Goal: know exactly which of 3.0.1 / 2.3 beta / 2.0 you are installing, and its Bundle ID rule.</p>
+      
+      <ol><li data-i18n="p0S1">Run the <a href="#download" data-tab-link="download" data-scroll-to="compatibility">version checker</a> in the Download tab with your iOS version + build.</li><li data-i18n="p0S2">Pick the recommended version. <strong>If no version supports your iOS, stop here</strong> — installing anyway will not unlock the device features.</li><li data-i18n="p0S3">Note its Bundle ID rule from the comparison table: <strong>keep</strong> on 2.0/2.3, <strong>change to the certificate App ID</strong> on 3.0.1.</li></ol>
+      <div class="done" data-i18n="p0Done">✓ Done when: you can name your version and its Bundle ID rule without looking.</div>
+    </div>
+    <div class="glass pad phase" id="phase-1">
+      <div class="sec-head"><span class="sec-num">1</span><h3 data-i18n="p1Title">Phase 1 — Check the device</h3></div>
+      <p class="goal" data-i18n="p1Goal">Goal: a supported, backed-up device, ready for your chosen version.</p>
+      
+      <ol><li data-i18n="p1S1">Confirm version + build in <strong>Settings → General → About</strong> (tap the version row for the build number — it matters for 2.0 on iOS 27 betas).</li><li data-i18n="p1S2">Make a <strong>fresh backup</strong> (iCloud, or Finder / Apple Devices on a computer) before patching anything.</li><li data-i18n="p1S3"><strong>3.0.1 only:</strong> turn <strong>iCloud Drive ON</strong> now, before first launch.</li></ol>
+      <div class="done" data-i18n="p1Done">✓ Done when: iOS is confirmed supported, backup is finished, and iCloud Drive is on if you chose 3.0.1.</div>
+    </div>
+    <div class="glass pad phase" id="phase-2">
+      <div class="sec-head"><span class="sec-num">2</span><h3 data-i18n="p2Title">Phase 2 — Prepare file, certificate, tool</h3></div>
+      <p class="goal" data-i18n="p2Goal">Goal: everything needed for signing is on hand and verified.</p>
+      
+      <ol><li data-i18n="p2S1">Download your version's <strong>unsigned IPA</strong> from the Download tab and verify its <strong>SHA-256</strong> against the card. Don't use pre-signed re-uploads.</li><li data-i18n="p2S2">Have your <strong>enterprise certificate + provisioning profile</strong> ready — with the <strong>App Group</strong> entitlement if you chose 2.3 for iOS 26+. Use only a certificate you are authorized to use; this guide does not provide or link to leaked/shared certificates.</li><li data-i18n="p2S3">Open an enterprise signing tool (e.g. ESign, or an equivalent that supports enterprise certificates).</li></ol>
+      <div class="done" data-i18n="p2Done">✓ Done when: IPA hash matches, certificate + profile are imported-ready, and the signing tool is open.</div>
+    </div>
+    <div class="glass pad phase" id="phase-3">
+      <div class="sec-head"><span class="sec-num">3</span><h3 data-i18n="p3Title">Phase 3 — Sign (the step that decides everything)</h3></div>
+      <p class="goal" data-i18n="p3Goal">Goal: a signed IPA that follows your version's rule exactly. A free Apple ID cannot grant the access 3105 needs on any version.</p>
+      
+      <div class="glass table-wrap sign-table" style="box-shadow:none">
+        <table class="compare">
+          <thead><tr><th scope="col" data-i18n="signThVer">Version</th><th scope="col" data-i18n="signThRule">Bundle ID when signing</th><th scope="col" data-i18n="signThExtra">Also required</th></tr></thead>
+          <tbody>
+            <tr><td><strong>3.0.1</strong></td><td data-v="3.0.1" class="flip" data-i18n="sign301Rule">↻ CHANGE to your certificate/profile's App ID</td><td data-v="3.0.1" data-i18n="sign301Extra">iCloud Drive ON · blobswap if installing several hotd0g apps</td></tr>
+            <tr><td><strong>2.3 beta</strong></td><td data-v="2.3 beta" class="keep" data-i18n="sign23Rule">= KEEP <code>com.apple.mobile.MobileHouseArrest</code></td><td data-v="2.3 beta" data-i18n="sign23Extra">App Group entitlement on iOS 26+ (worse_query range)</td></tr>
+            <tr><td><strong>2.0</strong></td><td data-v="2.0" class="keep" data-i18n="sign20Rule">= KEEP <code>com.apple.mobile.MobileHouseArrest</code></td><td data-v="2.0" data-i18n="sign20Extra">✕ No SideStore · enterprise certificate only</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ol><li data-i18n="p3S1">Import the IPA together with your certificate and provisioning profile.</li><li data-i18n="p3S2">Set the <strong>Bundle ID exactly as the table says</strong> for your version. On 2.0/2.3 turn <strong>off</strong> any rename/randomize option; on 3.0.1 deliberately change it to the profile App ID.</li><li data-i18n="p3S3">Sign with the <strong>enterprise</strong> certificate — not a personal/free Apple ID profile, and not via SideStore/AltStore/3uTools/LiveContainer.</li></ol>
+      <div class="done" data-i18n="p3Done">✓ Done when: you have a freshly signed IPA whose Bundle ID matches your version's rule.</div>
+    </div>
+    <div class="glass pad phase" id="phase-4">
+      <div class="sec-head"><span class="sec-num">4</span><h3 data-i18n="p4Title">Phase 4 — Install and trust</h3></div>
+      <p class="goal" data-i18n="p4Goal">Goal: 3105 installed and allowed to open.</p>
+      
+      <ol><li data-i18n="p4S1">Install the signed IPA from your signing tool and wait for the 3105 icon on the Home Screen.</li><li data-i18n="p4S2">Trust the profile: <strong>Settings → General → VPN &amp; Device Management</strong> → your enterprise profile → <strong>Trust</strong> → confirm.</li><li data-i18n="p4S3">Only if iOS prompts for <strong>Developer Mode</strong>: Settings → Privacy &amp; Security → Developer Mode, turn it on, restart, confirm after reboot.</li></ol>
+      <div class="done" data-i18n="p4Done">✓ Done when: 3105 opens without an “Unable to Verify App” message.</div>
+    </div>
+    <div class="glass pad phase" id="phase-5">
+      <div class="sec-head"><span class="sec-num">5</span><h3 data-i18n="p5Title">Phase 5 — Verify it really works</h3></div>
+      <p class="goal" data-i18n="p5Goal">Goal: proof of access, not just an icon.</p>
+      
+      <ol><li data-i18n="p5S1">Open 3105 and follow the onboarding (English or Tiếng Việt in the app).</li><li data-i18n="p5S2"><strong>2.0/2.3 on iOS 17–18:</strong> start the kernel exploit with the in-app button — it is manual on purpose, and a failed attempt may restart the app. Retry; that is expected.</li><li data-i18n="p5S3">Check the <strong>Application / App Group</strong> areas. Empty lists mean the signing did not match your version — go to <a href="#errors" data-tab-link="errors">Check errors, stage D</a>.</li><li data-i18n="p5S4"><strong>3.0.1:</strong> with <strong>blobswap</strong> you can install several hotd0g apps side by side.</li></ol>
+      <div class="done" data-i18n="p5Done">✓ Done when: the Application / App Group lists actually show your apps.</div>
+    </div>
+    <div class="glass pad phase" id="phase-6">
+      <div class="sec-head"><span class="sec-num">6</span><h3 data-i18n="p6Title">Phase 6 — First use, safely</h3></div>
+      <p class="goal" data-i18n="p6Goal">Goal: explore without losing your way back.</p>
+      
+      <ol><li data-i18n="p6S1">Use <strong>Sources</strong> to browse/add repositories and <strong>Installed</strong> to manage downloads (<code>.3105</code> patches, <code>.3105pass</code> dialer themes, <code>.tendies</code> wallpapers).</li><li data-i18n="p6S2">Before applying any patch, keep the original files safe. If a patch misbehaves, undo it with 3105's built-in backup / reset / restore options.</li><li data-i18n="p6S3">Remember this is research software using device exploits, not a jailbreak: only on your own device and data, keep backups current, and never publish logs, app containers, cookies or account databases from it.</li></ol>
+      <div class="done" data-i18n="p6Done">✓ Done when: you know where your backup and the restore options are — before your first patch.</div>
+    </div>
+  </section>
+  </div>
+
+
+  <div class="panel" role="tabpanel" id="panel-errors" aria-labelledby="tab-errors" hidden>
+  <section id="errors">
+    <div class="sec-head"><span class="sec-num">1</span><h2 data-i18n="errTitle">Check an error</h2></div>
+    <p class="sub" data-i18n="errLead">Paste the error message you saw — or just a keyword — and get the likely cause and the fix. Vietnamese and English both work, with or without diacritics.</p>
+    <p class="sub" data-i18n="errStageIntro">Symptoms are grouped by the stage where they occur: <strong>A</strong> Download/file · <strong>B</strong> Signing · <strong>C</strong> Install/trust · <strong>D</strong> App opens, features broken · <strong>E</strong> In use/patch. Each result follows the same format: symptom → likely cause → fix → how to avoid it next time.</p>
+<div class="glass pad">
+      <div class="search-row">
+        <div>
+          <label for="errInput" data-i18n="errSearchLabel">Error message or symptom</label>
+          <input type="text" id="errInput" autocomplete="off" spellcheck="false" data-i18n-ph="errSearchPh" placeholder="e.g. Unable to Verify App, integrity, empty, không mở được…" />
+        </div>
+        <button type="button" class="btn primary" id="errBtn" data-i18n="errSearchBtn">Find the fix</button>
+      </div>
+      <div class="presets" id="errChips" aria-label="Common errors"></div>
+      <p class="match-count" id="errCount" aria-live="polite"></p>
+      <div class="err-results" id="errResults"></div>
+    </div>
+  </section>
+
+  <section id="diagnosis">
+    <div class="sec-head"><span class="sec-num">2</span><h2 data-i18n="diagTitle">Not sure what's wrong? Answer 5 questions</h2></div>
+    <p class="sub" data-i18n="diagLead">Pick the closest answer each time — you'll get the most likely cause and the exact fix.</p>
+<div class="glass pad">
+      <form id="diagForm">
+        <fieldset class="diag-q">
+          <legend data-i18n="diagQ1">1. Does the 3105 version you installed support your iOS? (see the checker in the Download tab)</legend>
+          <div class="options">
+            <label><input type="radio" name="qVersion" value="yes" /><span data-i18n="optYesListed">Yes, it's listed</span></label>
+            <label><input type="radio" name="qVersion" value="no" /><span data-i18n="optNoListed">No / not listed</span></label>
+            <label><input type="radio" name="qVersion" value="unsure" /><span data-i18n="optUnsure">Not sure</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="diag-q">
+          <legend data-i18n="diagQ2">2. How did you sign / install 3105?</legend>
+          <div class="options">
+            <label><input type="radio" name="qSign" value="enterprise" /><span data-i18n="optEnterprise">Enterprise certificate (e.g. ESign)</span></label>
+            <label><input type="radio" name="qSign" value="free" /><span data-i18n="optFree">Free Apple ID</span></label>
+            <label><input type="radio" name="qSign" value="unsupported" /><span>SideStore / AltStore / 3uTools / LiveContainer</span></label>
+            <label><input type="radio" name="qSign" value="presigned" /><span data-i18n="optPresigned">Pre-signed IPA from a website</span></label>
+            <label><input type="radio" name="qSign" value="unsure" /><span data-i18n="optUnsure2">Not sure</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="diag-q">
+          <legend data-i18n="diagQ3">3. Was the bundle ID changed during signing?</legend>
+          <div class="options">
+            <label><input type="radio" name="qBundle" value="same" /><span data-i18n="optBundleSame">Set exactly as my version requires</span></label>
+            <label><input type="radio" name="qBundle" value="changed" /><span data-i18n="optBundleChanged">Renamed / randomized, or not sure it matches my version</span></label>
+            <label><input type="radio" name="qBundle" value="unsure" /><span data-i18n="optUnsure3">Not sure</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="diag-q">
+          <legend data-i18n="diagQ4">4. Did you trust the profile in Settings → General → VPN &amp; Device Management?</legend>
+          <div class="options">
+            <label><input type="radio" name="qTrust" value="yes" /><span data-i18n="optTrustYes">Yes, trusted</span></label>
+            <label><input type="radio" name="qTrust" value="no" /><span data-i18n="optTrustNo">No / couldn't find it</span></label>
+            <label><input type="radio" name="qTrust" value="unsure" /><span data-i18n="optUnsure4">Not sure</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="diag-q">
+          <legend data-i18n="diagQ5">5. What's actually happening?</legend>
+          <div class="options">
+            <label><input type="radio" name="qSymptom" value="empty" /><span data-i18n="optSymEmpty">App opens, but app/container lists are empty</span></label>
+            <label><input type="radio" name="qSymptom" value="wontopen" /><span data-i18n="optSymWontOpen">App won't open / “Unable to Verify”</span></label>
+            <label><input type="radio" name="qSymptom" value="integrity" /><span data-i18n="optSymIntegrity">Install fails / integrity error</span></label>
+            <label><input type="radio" name="qSymptom" value="exploit" /><span data-i18n="optSymExploit">Kernel exploit fails (iOS 17–18)</span></label>
+            <label><input type="radio" name="qSymptom" value="other" /><span data-i18n="optSymOther">Something else</span></label>
+          </div>
+        </fieldset>
+        <button type="submit" class="btn primary" style="margin-top:20px;width:100%" data-i18n="diagBtn">Diagnose</button>
+      </form>
+      <div class="diag-result" id="diagResult" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head"><span class="sec-num">3</span><h2 data-i18n="faqTitle">FAQ</h2></div>
+    <div class="glass pad" style="padding-top:8px;padding-bottom:8px">
+      <details>
+        <summary data-i18n="f1Q">Can I use SideStore or a free Apple ID?</summary>
+        <div class="answer"><p data-i18n="f1A"><strong>2.0 cannot install via SideStore</strong>, and a free Apple ID can't grant the access 3105 needs on any version. Sign with an enterprise certificate you're authorized to use — and follow your version's bundle ID rule (keep it on 2.0/2.3, change it to the certificate's App ID on 3.0.1).</p></div>
+      </details>
+      <details>
+        <summary data-i18n="f3Q">Is 3105 a jailbreak?</summary>
+        <div class="answer"><p data-i18n="f3A">No — it doesn't install a persistent jailbreak, bootstrap or daemon, and doesn't inject code into third-party apps. It does use device exploits and can modify app data, so there's no guarantee against every app's integrity or jailbreak-detection checks. Never publish logs, app containers, cookies or account databases from it.</p></div>
+      </details>
+      <details>
+        <summary data-i18n="f6Q">I'm on iOS 27.4 beta 1 — which version do I use?</summary>
+        <div class="answer"><p data-i18n="f6A"><strong>3.0.1 is the only candidate, and 27.4 beta 1 is not tested yet</strong> — untested, not confirmed unsupported. Back up first, sign 3.0.1 by its rule (Bundle ID changed to the certificate's App ID, iCloud Drive ON), and verify with the Application / App Group lists. 2.3 beta stops at 27.3 beta 1 and 2.0 at the 27 Beta 1–4 / Public Beta 1–2 builds.</p></div>
+      </details>
+      <details>
+        <summary data-i18n="f2Q">Where do I get an enterprise certificate?</summary>
+        <div class="answer"><p data-i18n="f2A">Use one you're authorized to use — for example through your own organization or developer program. This guide doesn't provide, link to, or recommend sources for leaked or shared certificates, and the 3105 repo doesn't ship any certificates either.</p></div>
+      </details>
+    </div>
+  </section>
+  </div>
+
+</main>
+
+<footer>
+  <p data-i18n="footerText">Unofficial community guide — not affiliated with the 3105 project. 3105 is developed by <strong>YangJiii</strong> and released under the GPL-3.0 license. The <a href="https://github.com/YangJiiii/3105" target="_blank" rel="noopener">official GitHub repo</a> is the original source and credits, but it may not carry the latest of the three circulating builds.</p>
+  <p data-i18n="footerUpdated">Last updated: December 22, 2026.</p>
+</footer>
+<script>
+(function(){
+"use strict";
+var VI = {
+brandSub:"Hướng dẫn cài đặt",
+tabDownload:"Tải file", tabGuide:"Hướng dẫn", tabErrors:"Kiểm tra lỗi",
+heroPill:"iPhone & iPad · iOS 16+ · 17 · 18 · 26 · 27",
+heroTitle:'Cài 3105 <span class="grad">đúng cách ngay từ đầu</span>',
+heroLead:"3105 là nơi tập trung và quản lý bản vá (patch), dữ liệu ứng dụng, giao diện bàn phím gọi và hình nền PosterBoard. Hướng dẫn này đưa bạn qua từng bước cài đặt — kể cả quy tắc ký chứng chỉ quyết định app có thật sự hoạt động hay không.",
+heroCtaCheck:"Kiểm tra phiên bản iOS của tôi", heroCtaSteps:"Đến phần hướng dẫn", heroCtaErrors:"Kiểm tra lỗi",
+chipPatches:"bản vá", chipData:"Dữ liệu App + App Group", chipDialer:"giao diện bàn phím gọi", chipWall:"hình nền",
+shotCaption:"Giao diện 3105 — màn hình chính",
+shotAlt:"Ảnh chụp màn hình chính của ứng dụng 3105 ở chế độ tối, hiển thị các gói hình nền và các tab Home, Sources, Installed, Files, Search",
+warnTitle:"Đọc phần này trước — đây là chỗ hầu hết mọi người cài lỗi",
+warnBody:"<strong>3105 cần ký bằng chứng chỉ doanh nghiệp (enterprise certificate).</strong> Apple ID miễn phí không cấp được quyền truy cập mà app cần, nên app có thể cài được và mở lên nhưng danh sách container sẽ trống. Với <strong>2.0 và 2.3</strong>, các cách phổ biến sau <strong>không được hỗ trợ</strong>:",
+warnFreeId:"Apple ID miễn phí",
+warnBundle:"<strong>Quy tắc bundle ID ngược nhau theo phiên bản — đừng nhầm lẫn.</strong> Ở <strong>2.0 / 2.3</strong> hãy giữ nguyên đúng như dưới đây, đừng để công cụ ký tự đổi tên:",
+warnCopy:"Sao chép bundle ID", warnCopy2:"Sao chép",
+warn301:"Ở <strong>3.0.1 thì ngược lại</strong>: khi ký, <strong>đổi Bundle ID theo App ID của chứng chỉ/profile</strong>, và <strong>bật iCloud Drive</strong> trước lần mở đầu tiên.",
+warnCert:"Hãy dùng chứng chỉ doanh nghiệp mà bạn được phép sử dụng. Hướng dẫn này không cung cấp hay liên kết tới chứng chỉ bị lộ hoặc dùng chung.",
+dlTitle:"Tải 3105",
+dlLead:'Có ba phiên bản đang lưu hành và GitHub không được cập nhật kịp — <strong>3.0.1 là bản mới nhất và là bản hầu hết mọi người nên chọn</strong> (iOS 16+). 2.3 beta và 2.0 dành cho các dải iOS cũ và cơ chế cụ thể. Cả ba file dưới đây đều <strong>chưa được ký</strong>: hãy ký trước khi cài, và lưu ý quy tắc bundle ID <strong>ngược nhau</strong> giữa 3.0.1 và 2.0/2.3. (<a href="https://github.com/YangJiiii/3105" target="_blank" rel="noopener">Repo GitHub chính thức</a> là nguồn gốc và nơi ghi công, nhưng có thể không có bản mới nhất.)',
+lblIos:"iOS hỗ trợ", lblIos2:"iOS hỗ trợ", lblIos3:"iOS hỗ trợ",
+lblMech:"Cơ chế", lblMech2:"Cơ chế", lblMech3:"Cơ chế",
+lblSign:"Khi ký", lblSign2:"Khi ký", lblSign3:"Khi ký",
+lblFile:"File", lblFile2:"File", lblFile3:"File",
+copySha:"Sao chép SHA-256", copySha2:"Sao chép SHA-256", copySha3:"Sao chép SHA-256",
+v301Tag:"Mới nhất · Khuyên dùng",
+v301Ios:"iOS <strong>16 trở lên</strong>. iOS 27.4 beta 1 chưa được kiểm tra — chưa kiểm chứng, không phải đã xác nhận không hỗ trợ.",
+v301Mech:"Dùng <strong>hotd0g</strong>. Với <strong>blobswap</strong> bạn có thể cài nhiều ứng dụng dùng hotd0g song song.",
+v301Sign:"Khi ký, <strong>đổi Bundle ID theo App ID của chứng chỉ/profile</strong> — ngược quy tắc với 2.0/2.3. Đồng thời <strong>bật iCloud Drive</strong> trước lần mở đầu tiên.",
+v301FileMeta:"5.3 MB · build 18 · chưa ký · bundle ID trong file: com.yangjiii.3105",
+v301Dl:"Tải 3.0.1 (.ipa)",
+v23Tag:"Beta",
+v23Ios:"iOS 17.0–18.7.1, thêm <strong>18.7.2–18.7.10</strong> và <strong>26.0–27.2.1 / 27.3 beta 1</strong>.",
+v23Mech:"Như 2.0 nhưng mở rộng: <strong>Airlift</strong> ở iOS 18.7.2–18.7.10; <strong>worse_query</strong> ở iOS 26.0–27.3 beta 1.",
+v23Sign:"Ký bằng chứng chỉ doanh nghiệp; <strong>giữ nguyên bundle ID</strong> <code>com.apple.mobile.MobileHouseArrest</code>. Với dải worse_query (iOS 26+) chứng chỉ/profile phải có quyền <strong>App Group</strong>.",
+v23FileMeta:"8.1 MB · build 17 · chưa ký",
+v23Dl:"Tải 2.3 beta (.ipa)",
+v20Tag:"Dải gốc",
+v20Ios:"iOS 17.0–18.7.1 · 26.0–26.6.1 · 27 Developer Beta 1–4 / Public Beta 1–2.",
+v20Mech:"Kernel exploit ở iOS 17–18 — bạn tự bấm chạy trong app. Mã build beta iOS 27: <code>24A5355q</code>, <code>24A5370h</code>, <code>24A5380h</code>, <code>24A5390f</code>.",
+v20Sign:"Chỉ ký bằng chứng chỉ doanh nghiệp. <strong>Không cài được qua SideStore</strong> và <strong>không được đổi bundle ID</strong> — giữ nguyên <code>com.apple.mobile.MobileHouseArrest</code>.",
+v20FileMeta:"4.4 MB · build 8 · chưa ký",
+v20Dl:"Tải 2.0 (.ipa)",
+dlSignTitle:"Ký trước khi cài",
+dlSignBody:"Dù chọn phiên bản nào, file IPA đều <strong>chưa được ký</strong> và không cài trực tiếp được. Hãy ký bằng chứng chỉ doanh nghiệp bạn được phép dùng (ví dụ qua ESign). SideStore không cài được 2.0, và Apple ID miễn phí không cấp được quyền truy cập 3105 cần — app có thể mở lên nhưng container sẽ trống.",
+dlBundleTitle:"Bundle ID: quy tắc ngược nhau",
+dlBundleBody:"<strong>2.0 / 2.3:</strong> giữ nguyên đúng như dưới đây. <strong>3.0.1:</strong> khi ký, đổi theo App ID của chứng chỉ/profile.",
+dlSourceTitle:"Tránh các bản đăng lại trôi nổi",
+dlSourceBody:"Các trang IPA thường đăng lại bản đã bị sửa hoặc đã cũ, đôi khi ký sẵn theo cách làm hỏng 3105. Hãy dùng link tải ở trên, và kiểm tra SHA-256 trên thẻ khớp với file của bạn trước khi ký.",
+compatTitle:"Phiên bản nào hợp với iOS của bạn?",
+compatLead:"<strong>3.0.1</strong> là bản mới nhất, hỗ trợ iOS 16+. <strong>2.3 beta</strong> mở rộng 2.0 với các dải Airlift và worse_query, còn <strong>2.0</strong> hỗ trợ các dải gốc đã kiểm chứng. Dùng công cụ kiểm tra bên dưới — nó cho biết chính xác phiên bản nào hỗ trợ iOS của bạn.",
+thVersion:"Phiên bản", thIos:"iOS hỗ trợ", thNote:"Cơ chế / lưu ý",
+row301Name:"3.0.1 — mới nhất", row301Ios:"iOS 16 trở lên",
+row301Note:"hotd0g · phải bật iCloud Drive · 27.4 beta 1 chưa kiểm tra",
+row23Name:"2.3 — beta",
+row23Note:"Airlift ở 18.7.2–18.7.10 · worse_query + App Group ở 26.0–27.3 beta 1",
+row20Ios:"17.0–18.7.1 · 26.0–26.6.1 · 27 Beta 1–4 / Public Beta 1–2",
+row20Note:"Kernel exploit ở 17–18, tự bấm chạy · mã build beta 24A5355q / 24A5370h / 24A5380h / 24A5390f",
+compatHow:"<strong>Tìm phiên bản và mã build:</strong> mở <strong>Cài đặt → Cài đặt chung → Giới thiệu</strong>. Chạm vào dòng Phiên bản iOS để hiện mã build trong ngoặc, ví dụ 27.0 (24A5390f). Mã build quan trọng với 2.0 trên beta iOS 27; với 3.0.1, iOS 27.4 beta 1 chỉ là <strong>chưa được kiểm tra</strong>.",
+checkerTitle:"Nên chọn phiên bản nào?", checkerLead:"Nhập phiên bản iOS (kèm mã build nếu là beta iOS 27) — công cụ sẽ cho biết bản nào trong 3.0.1 / 2.3 / 2.0 hỗ trợ.",
+checkerVerLabel:"Phiên bản iOS", checkerVerHint:"ví dụ 26.2, 18.7.5 hoặc 27.4",
+checkerBuildLabel:"Mã build", checkerBuildHint:"Cho beta iOS 27 — ví dụ 24A5390f",
+checkerBtn:"Kiểm tra",
+whatTitle:"3105 là gì (và không phải gì)",
+whatLead:"Do YangJiii phát triển, 3105 gom các gói bản vá, trình duyệt dữ liệu ứng dụng, giao diện bàn phím gọi và hình nền PosterBoard vào một app iOS gốc.",
+what1Title:"Bản vá & nội dung",
+what1Body:"Duyệt các nguồn, cài bản vá <code>.3105</code>, giao diện bàn phím gọi <code>.3105pass</code> và hình nền <code>.tendies</code>, rồi quản lý tất cả trong thư viện Đã cài.",
+what2Title:"Trình duyệt dữ liệu ứng dụng",
+what2Body:"Mở container Application và App Group, xem trước và sửa file, dọn một số bộ nhớ đệm — trên các bản đã được dự án kiểm chứng.",
+what3Title:"Không phải jailbreak",
+what3Body:"Không cài jailbreak cố định, bootstrap hay daemon, và không chèn code vào app khác. Nhưng đây vẫn là phần mềm nghiên cứu dùng exploit trên thiết bị — hãy sao lưu trước, và chỉ dùng trên thiết bị, dữ liệu của chính bạn.",
+beforeTitle:"Trước khi bắt đầu",
+beforeLead:"Bốn thứ cần chuẩn bị sẵn. Thiếu bất kỳ thứ nào cũng dễ khiến việc cài đặt trục trặc.",
+before1:"<b>Một bản sao lưu.</b> Sao lưu iPhone hoặc iPad lên iCloud hoặc máy tính trước khi vá bất cứ thứ gì. 3105 sửa dữ liệu ứng dụng — bản sao lưu là đường quay lại của bạn.",
+before2:"<b>Chứng chỉ doanh nghiệp bạn được phép sử dụng</b>, kèm provisioning profile, sẵn sàng nhập vào công cụ ký. Với <strong>3.0.1</strong> hãy <strong>bật iCloud Drive</strong>; với <strong>2.3 / iOS 26+</strong> profile cần quyền <strong>App Group</strong>.",
+before3:"<b>Đúng phiên bản 3105 cho iOS của bạn</b> ở tab Tải file — 3.0.1 (mới nhất, iOS 16+) cho hầu hết mọi người; 2.3 beta / 2.0 cho các dải cụ thể. Công cụ kiểm tra ở đó sẽ cho biết bản nào phù hợp.",
+before4:'<b>Bản iOS được hỗ trợ</b> trong <a href="#download" data-tab-link="download" data-scroll-to="compatibility">bảng tương thích ở tab Tải file</a>, đã xác nhận ở Cài đặt → Cài đặt chung → Giới thiệu.',
+stepsTitle:"Cài đặt từng bước",
+stepsLead:"Khoảng mười phút nếu chứng chỉ đã sẵn sàng. Hãy làm chậm ở bước ký — đó là bước quyết định tất cả.",
+pathSettings:"Cài đặt", pathGeneral:"Cài đặt chung", pathAbout:"Giới thiệu",
+pathSettings2:"Cài đặt", pathGeneral2:"Cài đặt chung", pathVpn:"VPN & Quản lý thiết bị",
+s1Title:"Kiểm tra phiên bản iOS và mã build",
+s1Body:'Đưa vào <a href="#download" data-tab-link="download" data-scroll-to="compatibility">công cụ kiểm tra phiên bản</a> ở tab Tải file (chạm vào dòng phiên bản để xem mã build — nó quan trọng với 2.0 trên beta iOS 27). <strong>Nếu không phiên bản nào hỗ trợ iOS của bạn, hãy dừng ở đây</strong> — cài tiếp cũng không mở được các tính năng trên thiết bị.',
+s2Title:"Sao lưu thiết bị",
+s2Body:"Tạo bản sao lưu iCloud mới, hoặc sao lưu vào máy tính bằng Finder / Apple Devices. Làm việc này trước khi vá bất cứ thứ gì, đừng đợi đến khi có trục trặc.",
+s3Title:"Tải phiên bản khớp với iOS của bạn",
+s3Body:'Ở <a href="#download" data-tab-link="download">tab Tải file</a>, tải phiên bản mà công cụ kiểm tra khuyên dùng — <strong>3.0.1</strong> cho hầu hết mọi người, 2.3 beta / 2.0 cho các dải cụ thể. GitHub không được cập nhật kịp, đừng tải từ đó. File IPA <strong>chưa được ký</strong>, đó là lý do có bước tiếp theo; nếu lấy file từ nơi khác, hãy đối chiếu SHA-256 với thẻ.',
+s4Title:"Ký bằng chứng chỉ doanh nghiệp của bạn",
+s4Body:"Mở công cụ ký doanh nghiệp (ví dụ ESign, hoặc công cụ tương đương hỗ trợ chứng chỉ doanh nghiệp). Nhập IPA cùng chứng chỉ và provisioning profile. <strong>Cách ký phụ thuộc vào phiên bản — đây là bước mọi người hay làm sai nhất:</strong>",
+s4Body2:"• <strong>3.0.1:</strong> khi ký, <strong>đổi Bundle ID theo App ID của chứng chỉ/profile</strong>, và <strong>bật iCloud Drive</strong> trên thiết bị. (Với blobswap bạn có thể cài nhiều ứng dụng dùng hotd0g song song.)<br>• <strong>2.0 / 2.3:</strong> giữ bundle ID đúng <code>com.apple.mobile.MobileHouseArrest</code> — <strong>tắt</strong> mọi tùy chọn đổi tên / tạo ngẫu nhiên. 2.0 không cài được qua SideStore.<br>• <strong>2.3 ở iOS 26+</strong> (dải worse_query): chứng chỉ/profile phải có quyền <strong>App Group</strong>.<br>• Luôn ký bằng chứng chỉ <strong>doanh nghiệp</strong>, không dùng profile Apple ID cá nhân / miễn phí.",
+s5Title:"Cài IPA đã ký",
+s5Body:"Cài app đã ký lên iPhone hoặc iPad từ công cụ ký, chờ biểu tượng 3105 xuất hiện trên màn hình chính. Nếu iOS chưa tin cậy profile thì khoan mở app — đó là bước tiếp theo.",
+s6Title:"Tin cậy profile (và Chế độ nhà phát triển, chỉ khi được hỏi)",
+s6Body:"Chạm vào profile doanh nghiệp, chọn <strong>Tin cậy</strong> rồi xác nhận. Chỉ khi iOS yêu cầu Chế độ nhà phát triển mới bật ở <strong>Cài đặt → Quyền riêng tư & Bảo mật → Chế độ nhà phát triển</strong>, khởi động lại máy và xác nhận sau khi máy lên.",
+s7Title:"Lần mở đầu tiên — kiểm chứng là nó thật sự chạy",
+s7Body:"Mở 3105 và làm theo phần giới thiệu (bạn có thể chọn Tiếng Việt hoặc English trong app). Với <strong>3.0.1</strong>, hãy chắc chắn <strong>iCloud Drive đã bật</strong> trước. Với <strong>2.0/2.3 trên iOS 17–18</strong>, bấm nút trong app để chạy kernel exploit — nó cố tình để thủ công, và lần chạy thất bại có thể làm app khởi động lại. Cứ thử lại; đó là hành vi bình thường, không phải cài lỗi.",
+s7Success:"<strong>Bài kiểm tra thành công thật sự:</strong> mục Application / App Group liệt kê được các app của bạn. Biểu tượng trên màn hình chính không chứng minh được gì — nếu danh sách trống, việc ký đã sai (xem tab Kiểm tra lỗi).",
+s8Title:"Bắt đầu khám phá — một cách cẩn thận",
+s8Body:"Dùng <strong>Nguồn (Sources)</strong> để duyệt và thêm kho gói, và <strong>Đã cài (Installed)</strong> để quản lý những gì đã tải. Trước khi áp dụng bất kỳ bản vá nào, hãy giữ file gốc an toàn; nếu bản vá gây trục trặc, dùng tính năng sao lưu, đặt lại và khôi phục có sẵn trong 3105 để hoàn tác.",
+errTitle:"Kiểm tra lỗi",
+errLead:"Dán thông báo lỗi bạn thấy — hoặc chỉ một từ khóa — để biết nguyên nhân khả nghi và cách sửa. Tiếng Việt và tiếng Anh đều được, có dấu hay không dấu đều được.",
+errSearchLabel:"Thông báo lỗi hoặc triệu chứng",
+errSearchPh:"ví dụ: Unable to Verify App, integrity, empty, không mở được…",
+errSearchBtn:"Tìm cách sửa",
+diagTitle:"Chưa rõ lỗi ở đâu? Trả lời 5 câu hỏi",
+diagLead:"Chọn đáp án gần nhất ở mỗi câu — bạn sẽ nhận được nguyên nhân khả nghi nhất và cách sửa cụ thể.",
+diagQ1:"1. Phiên bản 3105 bạn cài có hỗ trợ iOS của bạn không? (xem công cụ kiểm tra ở tab Tải file)",
+optYesListed:"Có, có trong danh sách", optNoListed:"Không / không có trong danh sách",
+optUnsure:"Chưa chắc", optUnsure2:"Chưa chắc", optUnsure3:"Chưa chắc", optUnsure4:"Chưa chắc",
+diagQ2:"2. Bạn đã ký / cài 3105 bằng cách nào?",
+optEnterprise:"Chứng chỉ doanh nghiệp (ví dụ ESign)", optFree:"Apple ID miễn phí",
+optPresigned:"IPA ký sẵn tải từ website",
+diagQ3:"3. Bundle ID có bị đổi trong lúc ký không?",
+optBundleSame:"Đặt đúng như phiên bản của tôi yêu cầu", optBundleChanged:"Bị đổi tên / tạo ngẫu nhiên, hoặc không chắc khớp với phiên bản",
+diagQ4:"4. Bạn đã tin cậy profile ở Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị chưa?",
+optTrustYes:"Rồi, đã tin cậy", optTrustNo:"Chưa / không tìm thấy",
+diagQ5:"5. Hiện tượng thực tế là gì?",
+optSymEmpty:"App mở được nhưng danh sách app/container trống",
+optSymWontOpen:"App không mở được / “Không thể xác minh”",
+optSymIntegrity:"Cài đặt thất bại / lỗi toàn vẹn (integrity)",
+optSymExploit:"Kernel exploit thất bại (iOS 17–18)",
+optSymOther:"Lỗi khác",
+diagBtn:"Chẩn đoán",
+troubleTitle:"Xử lý sự cố",
+troubleLead:"Hầu hết các lần cài lỗi đều bắt nguồn từ việc ký. Hãy bắt đầu từ mục đầu tiên.",
+t1Q:"App mở được nhưng danh sách app / container trống",
+t1A:"Gần như luôn do ký sai so với phiên bản bạn dùng. <strong>2.0/2.3:</strong> bundle ID phải giữ nguyên <code>com.apple.mobile.MobileHouseArrest</code> (và 2.0 không cài được qua SideStore); 2.3 ở iOS 26+ còn cần quyền App Group. <strong>3.0.1:</strong> bundle ID phải <em>đổi</em> theo App ID của chứng chỉ, và bật iCloud Drive. Ký lại đúng cách bằng chứng chỉ doanh nghiệp rồi cài lại.",
+t2Q:"“Không thể xác minh ứng dụng” — hoặc app không mở được chút nào",
+t2A:"Profile chưa được tin cậy, hoặc chứng chỉ đã hết hạn / bị thu hồi. Hãy tin cậy ở <strong>Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị</strong>. Nếu đã tin cậy mà vẫn không mở được, ký lại bằng chứng chỉ doanh nghiệp còn hiệu lực rồi cài lại.",
+t3Q:"Cài đặt thất bại, hoặc iOS báo lỗi toàn vẹn (integrity)",
+t3A:'IPA có thể đã bị sửa, ký sai, hoặc không đúng phiên bản cho iOS của bạn. Xóa đi, tải lại phiên bản phù hợp ở <a href="#download" data-tab-link="download">tab Tải file</a> và ký lại từ đầu — đừng ký lại file đã ký sẵn từ trang bên thứ ba.',
+t4Q:"iOS của tôi không được phiên bản nào hỗ trợ",
+t4A:"Hãy chạy công cụ kiểm tra ở tab Tải file trước — 3.0.1 hỗ trợ iOS 16+, nên hầu hết thiết bị đều dùng được. Trường hợp còn bỏ ngỏ là <strong>iOS 27.4 beta 1 với 3.0.1: chưa được kiểm tra</strong> (chưa kiểm chứng, không phải đã xác nhận không hỗ trợ) — hãy sao lưu trước khi thử. Dưới iOS 16 thì không phiên bản nào chạy được.",
+t5Q:"Kernel exploit thất bại trên iOS 17–18 (2.0 / 2.3)",
+t5A:"Đó là hành vi bình thường: exploit để thủ công và tự bấm chạy, lần chạy thất bại có thể làm app khởi động lại. Mở lại 3105 và thử lại. Giữ bản sao lưu luôn mới, vì đây là bước dễ cần đến nó nhất.",
+faqTitle:"Câu hỏi thường gặp",
+f1Q:"Tôi dùng SideStore hoặc Apple ID miễn phí được không?",
+f1A:"<strong>2.0 không cài được qua SideStore</strong>, và Apple ID miễn phí không cấp được quyền truy cập 3105 cần ở bất kỳ phiên bản nào. Hãy ký bằng chứng chỉ doanh nghiệp bạn được phép dùng — và theo đúng quy tắc bundle ID của phiên bản bạn chọn (giữ nguyên ở 2.0/2.3, đổi theo App ID của chứng chỉ ở 3.0.1).",
+f2Q:"Lấy chứng chỉ doanh nghiệp ở đâu?",
+f2A:"Hãy dùng chứng chỉ bạn được phép sử dụng — ví dụ qua tổ chức hoặc chương trình nhà phát triển của chính bạn. Hướng dẫn này không cung cấp, liên kết hay giới thiệu nguồn chứng chỉ bị lộ hoặc dùng chung, và repo 3105 cũng không kèm chứng chỉ nào.",
+f3Q:"3105 có phải jailbreak không?",
+f3A:"Không — nó không cài jailbreak cố định, bootstrap hay daemon, và không chèn code vào app bên thứ ba. Nhưng nó dùng exploit trên thiết bị và có thể sửa dữ liệu ứng dụng, nên không đảm bảo qua được mọi kiểm tra toàn vẹn hay phát hiện jailbreak của các app. Đừng bao giờ đăng log, container ứng dụng, cookie hay cơ sở dữ liệu tài khoản từ nó.",
+f4Q:"Khi chứng chỉ hết hạn thì sao?",
+f4A:"App sẽ không mở được nữa (“Không thể xác minh ứng dụng”). Ký lại IPA bằng chứng chỉ doanh nghiệp còn hiệu lực — theo đúng quy tắc bundle ID của phiên bản bạn dùng — rồi cài lại. Các bản vá và thiết lập đã tải trong 3105 có thể phải cài lại, nên hãy sao lưu những thứ quan trọng.",
+f5Q:"Nên tải 3105 ở đâu?",
+f5A:'Từ <a href="#download" data-tab-link="download">tab Tải file</a> ở đây — <strong>3.0.1</strong> (mới nhất, iOS 16+) cho hầu hết mọi người, 2.3 beta / 2.0 cho các dải cụ thể. <a href="https://github.com/YangJiiii/3105" target="_blank" rel="noopener">Repo GitHub chính thức</a> (nguồn gốc và nơi ghi công) không được cập nhật kịp. Hãy coi IPA ký sẵn từ trang khác là không đáng tin, và đối chiếu SHA-256 với thẻ.',
+footerText:'Hướng dẫn cộng đồng không chính thức — không liên kết với dự án 3105. 3105 do <strong>YangJiii</strong> phát triển và phát hành theo giấy phép GPL-3.0. <a href="https://github.com/YangJiiii/3105" target="_blank" rel="noopener">Repo GitHub chính thức</a> là nguồn gốc và nơi ghi công, nhưng có thể không có bản mới nhất trong ba bản đang lưu hành.',
+startTitle:"Bắt đầu từ đây — 4 bước, theo đúng thứ tự",
+start1T:"Kiểm tra phiên bản iOS + mã build",start1D:"Cài đặt → Cài đặt chung → Giới thiệu. Chạm vào dòng phiên bản để xem mã build.",
+start2T:"Chọn phiên bản phù hợp",start2D:"Công cụ kiểm tra sẽ khuyên một trong 3.0.1 / 2.3 beta / 2.0 — tải file IPA đó.",
+start3T:"Ký đúng cách cho phiên bản đó",start3D:"Chứng chỉ doanh nghiệp, và quy tắc Bundle ID ngược nhau: giữ nguyên ở 2.0/2.3, đổi ở 3.0.1.",
+start4T:"Cài đặt, tin cậy, kiểm chứng",start4D:"Thành công = danh sách Application / App Group thật sự hiện các app của bạn, không chỉ là biểu tượng.",
+glossTitle:"Thuật ngữ dùng trong hướng dẫn này",
+glossIntro:"Mỗi thuật ngữ được định nghĩa một lần ở đây; phần còn lại của hướng dẫn dùng chúng đúng với nghĩa này.",
+gVersion:"Phiên bản",gVersionD:"Một trong ba bản đang lưu hành: 3.0.1 (mới nhất), 2.3 beta, 2.0. Mỗi bản hỗ trợ một dải iOS riêng.",
+gMech:"Cơ chế",gMechD:"Cách một phiên bản truy cập container của app: hotd0g (3.0.1), Airlift và worse_query (2.3, theo dải iOS), kernel exploit (2.0/2.3 trên iOS 17–18).",
+gCert:"Chứng chỉ doanh nghiệp",gCertD:"Chứng chỉ + provisioning profile bạn được phép sử dụng, nhập vào công cụ ký (ví dụ ESign). Apple ID miễn phí không cấp được quyền truy cập 3105 cần.",
+gBundle:"Bundle ID",gBundleD:"Định danh của app được đặt khi ký. 2.0/2.3: giữ nguyên <code>com.apple.mobile.MobileHouseArrest</code>. 3.0.1: đổi theo App ID của chứng chỉ/profile.",
+gAppGroup:"App Group",gAppGroupD:"Quyền mà chứng chỉ/profile phải có cho dải worse_query của 2.3 (iOS 26.0–27.3 beta 1).",
+gIcloud:"iCloud Drive",gIcloudD:"Phải bật trước lần mở đầu tiên của 3.0.1.",
+gBlob:"blobswap",gBlobD:"Cho phép cài nhiều ứng dụng dùng hotd0g (như 3.0.1) song song với nhau.",
+gUnsigned:"IPA chưa ký",gUnsignedD:"File tải về nguyên trạng. Nó sẽ không cài được cho đến khi bạn ký — đó là điều bình thường, không phải file hỏng.",
+dlS1Title:"Nên chọn phiên bản nào?",
+dlS1Lead:'Có ba phiên bản đang lưu hành và GitHub không được cập nhật kịp. Nhập phiên bản iOS (kèm mã build nếu là beta iOS 27) — công cụ sẽ khuyên một phiên bản và liệt kê mọi phiên bản hỗ trợ iOS của bạn. Xem cả hai ở <strong>Cài đặt → Cài đặt chung → Giới thiệu</strong>; chạm vào dòng phiên bản để hiện mã build, ví dụ 27.0 (24A5390f).',
+dlS2Title:"Ba phiên bản, đặt cạnh nhau",
+dlS2Lead:"Cùng một bộ tiêu chí cho mọi phiên bản. Hãy chú ý hàng Bundle ID: <strong>3.0.1 ngược hẳn với 2.0/2.3</strong> — quy tắc duy nhất đó quyết định app có chạy hay không.",
+cmpCrit:"Tiêu chí",cmpStatus:"Trạng thái",cmpIos:"iOS hỗ trợ",cmpMech:"Cơ chế",cmpBundle:"Quy tắc Bundle ID",cmpSpecial:"Yêu cầu riêng",cmpRoute:"Cách cài",cmpFile:"File",
+c301Ios:"<strong>16 trở lên</strong> · 27.4 beta 1 chưa kiểm tra",
+c23Ios:"17.0–18.7.1 · <strong>18.7.2–18.7.10</strong> · <strong>26.0–27.2.1 / 27.3 beta 1</strong>",
+c20Ios:"17.0–18.7.1 · 26.0–26.6.1 · 27 Beta 1–4 / Public Beta 1–2",
+c301Mech:"<strong>hotd0g</strong> · blobswap để cài nhiều app hotd0g",
+c23Mech:"<strong>Airlift</strong> ở 18.7.2–18.7.10 · <strong>worse_query</strong> ở 26.0–27.3 beta 1",
+c20Mech:"Kernel exploit ở 17–18, tự bấm chạy trong app",
+c301Bundle:"↻ ĐỔI theo App ID của chứng chỉ/profile",
+c23Bundle:"= GIỮ NGUYÊN <code>com.apple.mobile.MobileHouseArrest</code>",
+c20Bundle:"= GIỮ NGUYÊN <code>com.apple.mobile.MobileHouseArrest</code> — không bao giờ đổi",
+c301Special:"<strong>Bật iCloud Drive</strong> trước lần mở đầu tiên",
+c23Special:"Quyền <strong>App Group</strong> cho dải worse_query (iOS 26+)",
+c20Special:"Chỉ ký chứng chỉ doanh nghiệp",
+c301Route:"Ký bằng chứng chỉ doanh nghiệp",
+c23Route:"Ký bằng chứng chỉ doanh nghiệp",
+c20Route:"<strong>✕ Không cài được qua SideStore</strong>",
+dlS3Title:"Tải file",
+dlS3Lead:'Cả ba file đều <strong>chưa được ký</strong> — hãy ký trước khi cài (Hướng dẫn, Giai đoạn 3). Đối chiếu SHA-256 trên thẻ với file của bạn. <a href="https://github.com/YangJiiii/3105" target="_blank" rel="noopener">Repo GitHub chính thức</a> là nguồn gốc và nơi ghi công, nhưng có thể không có bản mới nhất.',
+dlS4Title:"Trước khi tải — danh sách kiểm tra",
+dlCheck1:"<b>iOS của bạn được hỗ trợ</b> bởi phiên bản đã chọn (bước 1 ở trên).",
+dlCheck2:"<b>Một bản sao lưu mới</b> của iPhone/iPad (iCloud hoặc máy tính).",
+dlCheck3:"<b>Chứng chỉ doanh nghiệp bạn được phép sử dụng</b>, kèm provisioning profile — thêm quyền <strong>App Group</strong> nếu chọn 2.3 cho iOS 26+.",
+dlCheck4:"<b>Đã bật iCloud Drive</b> nếu chọn 3.0.1.",
+dlSourceNote:"<strong>Tránh các bản đăng lại trôi nổi:</strong> các trang IPA thường đăng lại bản đã bị sửa hoặc đã cũ, đôi khi ký sẵn theo cách làm hỏng 3105. Hãy dùng link tải ở trên và đối chiếu SHA-256 trước khi ký.",
+guideTitle:"Cài đặt theo từng giai đoạn",
+guideLead:"Bảy giai đoạn, theo đúng thứ tự. Mỗi giai đoạn nêu rõ mục tiêu và cách biết đã xong — đừng chuyển bước khi chưa đạt kiểm tra. Khoảng mười phút nếu chứng chỉ đã sẵn sàng.",
+navP0:"0 · Chọn bản",navP1:"1 · Kiểm tra máy",navP2:"2 · Chuẩn bị",navP3:"3 · Ký",navP4:"4 · Cài + tin cậy",navP5:"5 · Kiểm chứng",navP6:"6 · Dùng lần đầu",
+p0Title:"Giai đoạn 0 — Chọn phiên bản",p0Goal:"Mục tiêu: biết chính xác bạn sẽ cài bản nào trong 3.0.1 / 2.3 beta / 2.0, và quy tắc Bundle ID của nó.",
+p0S1:'Chạy <a href="#download" data-tab-link="download" data-scroll-to="compatibility">công cụ kiểm tra phiên bản</a> ở tab Tải file với phiên bản iOS + mã build của bạn.',
+p0S2:"Chọn phiên bản được khuyên dùng. <strong>Nếu không phiên bản nào hỗ trợ iOS của bạn, hãy dừng ở đây</strong> — cài tiếp cũng không mở được các tính năng trên thiết bị.",
+p0S3:"Ghi nhớ quy tắc Bundle ID của nó trong bảng so sánh: <strong>giữ nguyên</strong> ở 2.0/2.3, <strong>đổi theo App ID của chứng chỉ</strong> ở 3.0.1.",
+p0Done:"✓ Xong khi: bạn nói được tên phiên bản và quy tắc Bundle ID của nó mà không cần nhìn lại.",
+p1Title:"Giai đoạn 1 — Kiểm tra thiết bị",p1Goal:"Mục tiêu: một thiết bị được hỗ trợ, đã sao lưu, sẵn sàng cho phiên bản đã chọn.",
+p1S1:"Xác nhận phiên bản + mã build ở <strong>Cài đặt → Cài đặt chung → Giới thiệu</strong> (chạm vào dòng phiên bản để xem mã build — nó quan trọng với 2.0 trên beta iOS 27).",
+p1S2:"Tạo <strong>bản sao lưu mới</strong> (iCloud, hoặc Finder / Apple Devices trên máy tính) trước khi vá bất cứ thứ gì.",
+p1S3:"<strong>Chỉ 3.0.1:</strong> <strong>bật iCloud Drive</strong> ngay bây giờ, trước lần mở đầu tiên.",
+p1Done:"✓ Xong khi: đã xác nhận iOS được hỗ trợ, sao lưu đã hoàn tất, và iCloud Drive đã bật nếu bạn chọn 3.0.1.",
+p2Title:"Giai đoạn 2 — Chuẩn bị file, chứng chỉ, công cụ",p2Goal:"Mục tiêu: mọi thứ cần cho việc ký đã có sẵn và đã kiểm tra.",
+p2S1:"Tải <strong>IPA chưa ký</strong> của phiên bản bạn chọn ở tab Tải file và đối chiếu <strong>SHA-256</strong> với thẻ. Đừng dùng bản ký sẵn đăng lại.",
+p2S2:"Chuẩn bị sẵn <strong>chứng chỉ doanh nghiệp + provisioning profile</strong> — có quyền <strong>App Group</strong> nếu bạn chọn 2.3 cho iOS 26+. Chỉ dùng chứng chỉ bạn được phép sử dụng; hướng dẫn này không cung cấp hay liên kết chứng chỉ bị lộ / dùng chung.",
+p2S3:"Mở công cụ ký doanh nghiệp (ví dụ ESign, hoặc công cụ tương đương hỗ trợ chứng chỉ doanh nghiệp).",
+p2Done:"✓ Xong khi: mã hash của IPA khớp, chứng chỉ + profile sẵn sàng nhập, và công cụ ký đã mở.",
+p3Title:"Giai đoạn 3 — Ký (bước quyết định tất cả)",p3Goal:"Mục tiêu: một IPA đã ký tuân thủ đúng quy tắc của phiên bản bạn chọn. Apple ID miễn phí không cấp được quyền truy cập 3105 cần ở bất kỳ phiên bản nào.",
+p3S1:"Nhập IPA cùng chứng chỉ và provisioning profile của bạn.",
+p3S2:"Đặt <strong>Bundle ID đúng như bảng</strong> cho phiên bản của bạn. Ở 2.0/2.3 hãy <strong>tắt</strong> mọi tùy chọn đổi tên / tạo ngẫu nhiên; ở 3.0.1 hãy chủ động đổi theo App ID của profile.",
+p3S3:"Ký bằng chứng chỉ <strong>doanh nghiệp</strong> — không dùng profile Apple ID cá nhân / miễn phí, và không qua SideStore/AltStore/3uTools/LiveContainer.",
+p3Done:"✓ Xong khi: bạn có IPA vừa ký xong với Bundle ID khớp quy tắc của phiên bản đã chọn.",
+signThVer:"Phiên bản",signThRule:"Bundle ID khi ký",signThExtra:"Yêu cầu thêm",
+sign301Rule:"↻ ĐỔI theo App ID của chứng chỉ/profile",sign301Extra:"Bật iCloud Drive · blobswap nếu cài nhiều app hotd0g",
+sign23Rule:"= GIỮ NGUYÊN <code>com.apple.mobile.MobileHouseArrest</code>",sign23Extra:"Quyền App Group ở iOS 26+ (dải worse_query)",
+sign20Rule:"= GIỮ NGUYÊN <code>com.apple.mobile.MobileHouseArrest</code>",sign20Extra:"✕ Không dùng SideStore · chỉ chứng chỉ doanh nghiệp",
+p4Title:"Giai đoạn 4 — Cài đặt và tin cậy",p4Goal:"Mục tiêu: 3105 đã cài và được phép mở.",
+p4S1:"Cài IPA đã ký từ công cụ ký và chờ biểu tượng 3105 trên màn hình chính.",
+p4S2:"Tin cậy profile: <strong>Cài đặt → Cài đặt chung → VPN &amp; Quản lý thiết bị</strong> → profile doanh nghiệp của bạn → <strong>Tin cậy</strong> → xác nhận.",
+p4S3:"Chỉ khi iOS yêu cầu <strong>Chế độ nhà phát triển</strong>: Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ nhà phát triển, bật lên, khởi động lại máy, xác nhận sau khi máy lên.",
+p4Done:"✓ Xong khi: 3105 mở được mà không hiện thông báo “Không thể xác minh ứng dụng”.",
+p5Title:"Giai đoạn 5 — Kiểm chứng là nó thật sự chạy",p5Goal:"Mục tiêu: bằng chứng truy cập được, không chỉ là biểu tượng.",
+p5S1:"Mở 3105 và làm theo phần giới thiệu (Tiếng Việt hoặc English trong app).",
+p5S2:"<strong>2.0/2.3 trên iOS 17–18:</strong> bấm nút trong app để chạy kernel exploit — nó cố tình để thủ công, và lần chạy thất bại có thể làm app khởi động lại. Cứ thử lại; đó là điều bình thường.",
+p5S3:'Kiểm tra mục <strong>Application / App Group</strong>. Danh sách trống nghĩa là việc ký không khớp với phiên bản — hãy đến <a href="#errors" data-tab-link="errors">tab Kiểm tra lỗi, khâu D</a>.',
+p5S4:"<strong>3.0.1:</strong> với <strong>blobswap</strong> bạn có thể cài nhiều ứng dụng dùng hotd0g song song.",
+p5Done:"✓ Xong khi: danh sách Application / App Group thật sự hiện các app của bạn.",
+p6Title:"Giai đoạn 6 — Dùng lần đầu, một cách an toàn",p6Goal:"Mục tiêu: khám phá mà không mất đường quay lại.",
+p6S1:"Dùng <strong>Nguồn (Sources)</strong> để duyệt/thêm kho gói và <strong>Đã cài (Installed)</strong> để quản lý nội dung đã tải (bản vá <code>.3105</code>, giao diện bàn phím gọi <code>.3105pass</code>, hình nền <code>.tendies</code>).",
+p6S2:"Trước khi áp dụng bất kỳ bản vá nào, hãy giữ file gốc an toàn. Nếu bản vá gây trục trặc, hoàn tác bằng tính năng sao lưu / đặt lại / khôi phục có sẵn trong 3105.",
+p6S3:"Hãy nhớ đây là phần mềm nghiên cứu dùng exploit trên thiết bị, không phải jailbreak: chỉ dùng trên thiết bị và dữ liệu của chính bạn, giữ bản sao lưu luôn mới, và đừng bao giờ đăng log, container ứng dụng, cookie hay cơ sở dữ liệu tài khoản từ nó.",
+p6Done:"✓ Xong khi: bạn biết bản sao lưu và các tùy chọn khôi phục ở đâu — trước bản vá đầu tiên.",
+errStageIntro:"Các triệu chứng được nhóm theo khâu xảy ra: <strong>A</strong> Tải file · <strong>B</strong> Ký chứng chỉ · <strong>C</strong> Cài đặt/tin cậy · <strong>D</strong> App mở được, tính năng hỏng · <strong>E</strong> Đang dùng/bản vá. Mỗi kết quả theo cùng một định dạng: triệu chứng → nguyên nhân khả nghi → cách sửa → cách tránh lần sau.",
+f6Q:"Tôi đang ở iOS 27.4 beta 1 — dùng phiên bản nào?",
+f6A:"<strong>3.0.1 là ứng viên duy nhất, và 27.4 beta 1 chưa được kiểm tra</strong> — chưa kiểm chứng, không phải đã xác nhận không hỗ trợ. Hãy sao lưu trước, ký 3.0.1 theo đúng quy tắc của nó (đổi Bundle ID theo App ID của chứng chỉ, bật iCloud Drive), rồi kiểm chứng bằng danh sách Application / App Group. 2.3 beta chỉ tới 27.3 beta 1 và 2.0 chỉ tới các build 27 Beta 1–4 / Public Beta 1–2.",
+footerUpdated:"Cập nhật lần cuối: 22 tháng 12 năm 2026."
+};
+
+var STR = {
+en:{
+  copied:"Copied ✓", copyFail:"Copy failed — long-press to copy",
+  themeLabel:"Toggle dark mode",
+  checkOkTitle:"Supported versions", checkBadTitle:"No supported version", checkAmberTitle:"Not confirmed yet",
+  checkOkBody:function(v){return v+" is in the verified range. Also check the supported-iOS note on the version you download, then follow the Guide tab.";},
+  checkKernel:" On iOS 17–18 the kernel exploit is manual: start it with the in-app button, and retry if a failed attempt restarts the app.",
+  checkBadBody:function(v){return v+" is outside the verified ranges (iOS 17.0–17.7, 18.0–18.7.1, 26.0–26.6.1, or the four listed iOS 27 beta builds). Device features won't unlock — don't install hoping.";},
+  checkAmberBody:function(v){return v+" isn't in the verified list. Unlisted builds — especially newer iOS 27 betas — are unsupported until the project verifies them.";},
+  checkNeedBuild:"iOS 27 support depends on the exact build. Enter your build number (Settings → General → About, tap the version row) — only 24A5355q, 24A5370h, 24A5380h and 24A5390f are verified.",
+  checkEmpty:"Enter your iOS version (e.g. 26.2), your build number (e.g. 24A5390f), or both. Find them in Settings → General → About.",
+  checkInvalid:"That doesn't look like an iOS version or build. Try a version like 18.7.5 or a build like 24A5390f.",
+  supYes:"supported", supNo:"not supported", supUntested:"not tested yet on iOS 27.4 beta 1",
+  supBeta:"only 27.3 beta 1", supBuild:"only on 27 Beta 1–4 / Public Beta 1–2 builds — enter your build number to confirm",
+  rec301:"Recommended: download 3.0.1 — latest, iOS 16+. Remember: change the bundle ID to your certificate's App ID when signing, and turn iCloud Drive ON.",
+  rec23:"Recommended: 2.3 beta for your range. Keep the bundle ID; on iOS 26+ your profile needs the App Group entitlement.",
+  rec20:"Recommended: 2.0 for your range. Enterprise certificate only, bundle ID unchanged, no SideStore.",
+  recUntested:"3.0.1 might work, but iOS 27.4 beta 1 is untested — back up first and proceed at your own risk.",
+  recNone:"No version covers this iOS. Don't install hoping — wait for an update.",
+  dlBtn:function(k){return "Download "+k+" (.ipa)";},
+  dlNotesTitle:"Key notes for this version",
+  unsignedLabel:"unsigned",
+  alsoTitle:"Also supported — direct download:",
+  untestedSee:"See the 3.0.1 card before deciding \u2192",
+  dlNotes:{
+    "3.0.1":["Sign with an enterprise certificate you are authorized to use — the IPA is unsigned.","\u21bb Change the Bundle ID to your certificate/profile's App ID when signing (the opposite rule from 2.0/2.3).","Turn iCloud Drive ON before first launch.","hotd0g mechanism; blobswap lets several hotd0g apps be installed side by side."],
+    "2.3":["Sign with an enterprise certificate — the IPA is unsigned.","= Keep the bundle ID com.apple.mobile.MobileHouseArrest.","iOS 26+ (worse_query): your certificate/profile must include the App Group entitlement.","iOS 18.7.2\u201318.7.10 uses Airlift."],
+    "2.0":["Enterprise certificate only — the IPA is unsigned.","= Keep the bundle ID com.apple.mobile.MobileHouseArrest — never change it.","\u2715 Cannot install via SideStore."]
+  },
+  dlShort:{
+    "3.0.1":"change Bundle ID to the certificate App ID \u00b7 iCloud Drive ON",
+    "2.3":"keep Bundle ID \u00b7 App Group on iOS 26+",
+    "2.0":"keep Bundle ID \u00b7 no SideStore"
+  },
+  noteAirlift:"On iOS 18.7.2–18.7.10, 2.3 uses Airlift.",
+  noteWorse:"On iOS 26+, 2.3 uses worse_query and needs the App Group entitlement when signing.",
+  checkNoSuch:"iOS jumped from 18 to 26 — there is no iOS 19–25. Check Settings → General → About and try again.",
+  checkBuildUnknown:function(b){return "Build "+b+" isn't one of the iOS 27 beta builds 2.0 supports (24A5355q / 24A5370h / 24A5380h / 24A5390f). Enter your iOS version too, and the checker will say which versions fit.";},
+  errCount:function(n){return n===0?"No matches":(n===1?"1 matching error":""+n+" matching errors");},
+  errAll:"Common errors — tap one, or search above",
+  errNoMatch:"No match for that yet. Try a shorter keyword (e.g. “verify”, “integrity”, “empty”), or run the 5-question diagnosis below.",
+  causeLabel:"Likely cause: ", fixLabel:"Fix: ", avoidLabel:"Avoid next time: ",
+  stageA:"Stage A — Download / file", stageB:"Stage B — Signing", stageC:"Stage C — Install / trust", stageD:"Stage D — App opens, features broken", stageE:"Stage E — In use / patch",
+  avoidA:"Download the unsigned version matching your iOS from the Download tab and verify its SHA-256 before signing.",
+  avoidB:"Check your version's row in the signing table (Guide, Phase 3) before you sign — especially the Bundle ID rule.",
+  avoidC:"Trust the profile right after installing, and re-sign before your certificate expires.",
+  avoidD:"Verify with the Application / App Group lists after every install; empty lists mean re-check signing for your version.",
+  avoidE:"Keep original files and a current device backup before applying any patch.",
+  diagTitle:"Most likely cause",
+  diagIncomplete:"Answer at least the signing method and the symptom, then diagnose again."
+},
+vi:{
+  copied:"Đã sao chép ✓", copyFail:"Sao chép thất bại — hãy nhấn giữ để sao chép",
+  themeLabel:"Chuyển chế độ tối / sáng",
+  checkOkTitle:"Phiên bản được hỗ trợ", checkBadTitle:"Không có phiên bản hỗ trợ", checkAmberTitle:"Chưa được xác nhận",
+  checkOkBody:function(v){return v+" nằm trong dải đã kiểm chứng. Hãy xem thêm ghi chú iOS hỗ trợ của phiên bản bạn tải, rồi làm theo tab Hướng dẫn.";},
+  checkKernel:" Trên iOS 17–18, kernel exploit chạy thủ công: bấm nút trong app để chạy, và thử lại nếu lần chạy thất bại làm app khởi động lại.",
+  checkBadBody:function(v){return v+" nằm ngoài các dải đã kiểm chứng (iOS 17.0–17.7, 18.0–18.7.1, 26.0–26.6.1, hoặc bốn mã build beta iOS 27 trong danh sách). Tính năng trên thiết bị sẽ không mở — đừng cài với hy vọng nó chạy.";},
+  checkAmberBody:function(v){return v+" không có trong danh sách đã kiểm chứng. Các build không có trong danh sách — nhất là beta iOS 27 mới hơn — đều coi như không hỗ trợ cho đến khi dự án kiểm chứng.";},
+  checkNeedBuild:"Hỗ trợ iOS 27 phụ thuộc vào đúng mã build. Hãy nhập mã build của bạn (Cài đặt → Cài đặt chung → Giới thiệu, chạm vào dòng phiên bản) — chỉ 24A5355q, 24A5370h, 24A5380h và 24A5390f đã được kiểm chứng.",
+  checkEmpty:"Nhập phiên bản iOS (ví dụ 26.2), mã build (ví dụ 24A5390f), hoặc cả hai. Xem ở Cài đặt → Cài đặt chung → Giới thiệu.",
+  checkInvalid:"Trông không giống phiên bản iOS hay mã build. Thử phiên bản như 18.7.5 hoặc mã build như 24A5390f.",
+  supYes:"được hỗ trợ", supNo:"không hỗ trợ", supUntested:"chưa kiểm tra trên iOS 27.4 beta 1",
+  supBeta:"chỉ 27.3 beta 1", supBuild:"chỉ trên các build 27 Beta 1–4 / Public Beta 1–2 — nhập mã build để xác nhận",
+  rec301:"Khuyên dùng: tải 3.0.1 — mới nhất, iOS 16+. Nhớ: khi ký đổi Bundle ID theo App ID của chứng chỉ, và bật iCloud Drive.",
+  rec23:"Khuyên dùng: 2.3 beta cho dải iOS của bạn. Giữ nguyên bundle ID; ở iOS 26+ profile cần quyền App Group.",
+  rec20:"Khuyên dùng: 2.0 cho dải iOS của bạn. Chỉ ký chứng chỉ doanh nghiệp, giữ nguyên bundle ID, không dùng SideStore.",
+  recUntested:"3.0.1 có thể chạy, nhưng iOS 27.4 beta 1 chưa được kiểm tra — hãy sao lưu trước và tự chịu rủi ro.",
+  recNone:"Chưa có phiên bản nào hỗ trợ iOS này. Đừng cài với hy vọng nó chạy — hãy chờ bản cập nhật.",
+  dlBtn:function(k){return "Tải "+k+" (.ipa)";},
+  dlNotesTitle:"Lưu ý quan trọng của bản này",
+  unsignedLabel:"chưa ký",
+  alsoTitle:"Cũng được hỗ trợ — tải trực tiếp:",
+  untestedSee:"Xem thẻ 3.0.1 trước khi quyết định \u2192",
+  dlNotes:{
+    "3.0.1":["Ký bằng chứng chỉ doanh nghiệp bạn được phép sử dụng — file IPA chưa được ký.","\u21bb Khi ký, đổi Bundle ID theo App ID của chứng chỉ/profile (ngược quy tắc với 2.0/2.3).","Bật iCloud Drive trước lần mở đầu tiên.","Cơ chế hotd0g; blobswap cho phép cài nhiều ứng dụng dùng hotd0g song song."],
+    "2.3":["Ký bằng chứng chỉ doanh nghiệp — file IPA chưa được ký.","= Giữ nguyên bundle ID com.apple.mobile.MobileHouseArrest.","iOS 26+ (worse_query): chứng chỉ/profile phải có quyền App Group.","iOS 18.7.2\u201318.7.10 dùng Airlift."],
+    "2.0":["Chỉ ký bằng chứng chỉ doanh nghiệp — file IPA chưa được ký.","= Giữ nguyên bundle ID com.apple.mobile.MobileHouseArrest — không bao giờ đổi.","\u2715 Không cài được qua SideStore."]
+  },
+  dlShort:{
+    "3.0.1":"đổi Bundle ID theo App ID của chứng chỉ \u00b7 bật iCloud Drive",
+    "2.3":"giữ nguyên Bundle ID \u00b7 App Group ở iOS 26+",
+    "2.0":"giữ nguyên Bundle ID \u00b7 không dùng SideStore"
+  },
+  noteAirlift:"Ở iOS 18.7.2–18.7.10, 2.3 dùng Airlift.",
+  noteWorse:"Ở iOS 26+, 2.3 dùng worse_query và khi ký cần quyền App Group.",
+  checkNoSuch:"iOS nhảy từ 18 lên 26 — không có iOS 19–25. Kiểm tra Cài đặt → Cài đặt chung → Giới thiệu rồi thử lại.",
+  checkBuildUnknown:function(b){return "Mã build "+b+" không thuộc các build beta iOS 27 mà 2.0 hỗ trợ (24A5355q / 24A5370h / 24A5380h / 24A5390f). Hãy nhập thêm phiên bản iOS, công cụ sẽ cho biết bản nào phù hợp.";},
+  errCount:function(n){return n===0?"Không có kết quả phù hợp":(""+n+" lỗi phù hợp");},
+  errAll:"Các lỗi thường gặp — chạm vào một lỗi, hoặc tìm kiếm ở trên",
+  errNoMatch:"Chưa có kết quả phù hợp. Thử từ khóa ngắn hơn (ví dụ “verify”, “integrity”, “trống”), hoặc làm phần chẩn đoán 5 câu hỏi ở dưới.",
+  causeLabel:"Nguyên nhân khả nghi: ", fixLabel:"Cách sửa: ", avoidLabel:"Tránh lần sau: ",
+  stageA:"Khâu A — Tải file", stageB:"Khâu B — Ký chứng chỉ", stageC:"Khâu C — Cài đặt / tin cậy", stageD:"Khâu D — App mở được, tính năng hỏng", stageE:"Khâu E — Đang dùng / bản vá",
+  avoidA:"Tải phiên bản chưa ký khớp với iOS của bạn ở tab Tải file và đối chiếu SHA-256 trước khi ký.",
+  avoidB:"Xem hàng của phiên bản bạn dùng trong bảng ký (Hướng dẫn, Giai đoạn 3) trước khi ký — nhất là quy tắc Bundle ID.",
+  avoidC:"Tin cậy profile ngay sau khi cài, và ký lại trước khi chứng chỉ hết hạn.",
+  avoidD:"Kiểm chứng bằng danh sách Application / App Group sau mỗi lần cài; danh sách trống nghĩa là phải kiểm tra lại việc ký theo phiên bản.",
+  avoidE:"Giữ file gốc và bản sao lưu thiết bị luôn mới trước khi áp dụng bất kỳ bản vá nào.",
+  diagTitle:"Nguyên nhân khả nghi nhất",
+  diagIncomplete:"Hãy trả lời ít nhất cách ký và hiện tượng, rồi chẩn đoán lại."
+}};
+
+var ERRORS = [
+{kw:"unable to verify verify app cannot verify could not verify không thể xác minh khong the xac minh không mở được khong mo duoc",
+ en:{t:"“Unable to Verify App”",c:"The profile isn't trusted yet, or the enterprise certificate has expired or been revoked.",f:"Trust the profile in Settings → General → VPN & Device Management. If it's already trusted, re-sign with a valid enterprise certificate (bundle ID set per your version's rule) and reinstall."},
+ vi:{t:"“Không thể xác minh ứng dụng”",c:"Profile chưa được tin cậy, hoặc chứng chỉ doanh nghiệp đã hết hạn / bị thu hồi.",f:"Tin cậy profile ở Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị. Nếu đã tin cậy rồi, ký lại bằng chứng chỉ doanh nghiệp còn hiệu lực (đặt bundle ID đúng quy tắc từng bản) rồi cài lại."}},
+{kw:"integrity could not be installed unable to install install fails installation failed cài đặt thất bại cai dat that bai lỗi toàn vẹn loi toan ven",
+ en:{t:"Integrity error / install fails",c:"The IPA was modified, signed incorrectly, or is the wrong one of the three versions for your iOS.",f:"Delete it, re-download the version matching your iOS from the Download tab, and sign it again from scratch. Don't re-sign a pre-signed file from a third-party site."},
+ vi:{t:"Lỗi toàn vẹn (integrity) / cài đặt thất bại",c:"IPA đã bị sửa, ký sai, hoặc không đúng phiên bản trong ba bản cho iOS của bạn.",f:"Xóa đi, tải lại phiên bản khớp với iOS ở tab Tải file và ký lại từ đầu. Đừng ký lại file đã ký sẵn từ trang bên thứ ba."}},
+{kw:"empty blank no apps no containers nothing shows trống trắng danh sách trống container trống khong co app không có app",
+ en:{t:"App opens, but lists are empty",c:"Almost always signing that doesn't match your version: free Apple ID / SideStore, the wrong bundle ID rule (kept on 3.0.1, or changed on 2.0/2.3), missing App Group on 2.3, or iCloud Drive off on 3.0.1.",f:"Re-sign per your version: 2.0/2.3 keep bundle ID com.apple.mobile.MobileHouseArrest (2.3/iOS 26+ also needs App Group); 3.0.1 change the bundle ID to your certificate's App ID with iCloud Drive ON. Then reinstall and check the lists again."},
+ vi:{t:"App mở được nhưng danh sách trống / trắng",c:"Gần như luôn do ký không khớp với phiên bản: Apple ID miễn phí / SideStore, sai quy tắc bundle ID (giữ nguyên ở 3.0.1, hoặc đổi ở 2.0/2.3), thiếu App Group ở 2.3, hoặc chưa bật iCloud Drive ở 3.0.1.",f:"Ký lại theo phiên bản của bạn: 2.0/2.3 giữ bundle ID com.apple.mobile.MobileHouseArrest (2.3/iOS 26+ còn cần App Group); 3.0.1 đổi Bundle ID theo App ID của chứng chỉ và bật iCloud Drive. Rồi cài lại và kiểm tra danh sách."}},
+{kw:"revoked revoke expired certificate cert chứng chỉ hết hạn thu hồi chung chi het han thu hoi",
+ en:{t:"Certificate expired or revoked",c:"Enterprise certificates expire and can be revoked by Apple; after that, apps signed with them stop opening.",f:"Re-sign with a valid enterprise certificate you're authorized to use — bundle ID set per your version's rule — and reinstall. This guide doesn't provide or link to shared/leaked certificates."},
+ vi:{t:"Chứng chỉ hết hạn hoặc bị thu hồi",c:"Chứng chỉ doanh nghiệp có hạn và có thể bị Apple thu hồi; sau đó các app ký bằng chứng chỉ đó sẽ không mở được.",f:"Ký lại bằng chứng chỉ doanh nghiệp còn hiệu lực mà bạn được phép dùng — đặt bundle ID đúng quy tắc từng bản — rồi cài lại. Hướng dẫn này không cung cấp hay liên kết chứng chỉ dùng chung / bị lộ."}},
+{kw:"bundle bundle id renamed random đổi tên bundle doi ten",
+ en:{t:"2.0 / 2.3: bundle ID was changed",c:"On 2.0/2.3 the app-container workflow is tied to com.apple.mobile.MobileHouseArrest. Renaming it during signing breaks container access, even though the app opens. (3.0.1 is the opposite — see the 3.0.1 entry.)",f:"Sign again with the bundle ID left exactly as com.apple.mobile.MobileHouseArrest — turn off any rename/randomize option in your signing tool."},
+ vi:{t:"2.0 / 2.3: bundle ID đã bị đổi",c:"Ở 2.0/2.3, luồng truy cập container gắn với com.apple.mobile.MobileHouseArrest. Đổi tên khi ký sẽ làm hỏng quyền truy cập container, dù app vẫn mở được. (3.0.1 thì ngược lại — xem mục 3.0.1.)",f:"Ký lại và giữ bundle ID đúng com.apple.mobile.MobileHouseArrest — tắt mọi tùy chọn đổi tên / tạo ngẫu nhiên trong công cụ ký."}},
+{kw:"unsupported not supported version beta phiên bản không hỗ trợ phien ban khong ho tro ios 27",
+ en:{t:"iOS version / build not supported",c:"Each version covers its own range: 3.0.1 iOS 16+ (27.4 beta 1 untested), 2.3 beta up to 27.2.1/27.3 beta 1, 2.0 the original ranges.",f:"Check Settings → General → About, then run the version checker in the Download tab — it says which of 3.0.1 / 2.3 / 2.0 fit your iOS."},
+ vi:{t:"Phiên bản / mã build iOS không được hỗ trợ",c:"Mỗi phiên bản hỗ trợ một dải riêng: 3.0.1 iOS 16+ (27.4 beta 1 chưa kiểm tra), 2.3 beta tới 27.2.1/27.3 beta 1, 2.0 các dải gốc.",f:"Xem Cài đặt → Cài đặt chung → Giới thiệu, rồi chạy công cụ kiểm tra phiên bản ở tab Tải file — nó cho biết bản nào trong 3.0.1 / 2.3 / 2.0 hợp với iOS của bạn."}},
+{kw:"kernel exploit restart fails exploit failed khởi động lại khoi dong lai",
+ en:{t:"Kernel exploit fails (iOS 17–18)",c:"Normal behavior: the exploit is opt-in and started manually, and a failed attempt may restart the app.",f:"Reopen 3105 and run it again. Keep a current backup — this is the step most likely to need it."},
+ vi:{t:"Kernel exploit thất bại (iOS 17–18)",c:"Hành vi bình thường: exploit để thủ công, tự bấm chạy, và lần chạy thất bại có thể làm app khởi động lại.",f:"Mở lại 3105 và chạy lại. Giữ bản sao lưu luôn mới — đây là bước dễ cần đến nó nhất."}},
+{kw:"untrusted trust developer enterprise developer tin cậy nhà phát triển tin cay nha phat trien",
+ en:{t:"“Untrusted Enterprise Developer”",c:"iOS hasn't been told to trust the enterprise profile that signed the app.",f:"Go to Settings → General → VPN & Device Management, tap the enterprise profile, then Trust and confirm. Then open 3105."},
+ vi:{t:"“Nhà phát triển doanh nghiệp chưa được tin cậy”",c:"iOS chưa được cho biết là hãy tin cậy profile doanh nghiệp đã ký app.",f:"Vào Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị, chạm vào profile doanh nghiệp, chọn Tin cậy và xác nhận. Sau đó mở 3105."}},
+{kw:"developer mode chế độ nhà phát triển che do nha phat trien",
+ en:{t:"Developer Mode prompt",c:"iOS sometimes asks for Developer Mode before running a sideloaded/enterprise-signed app.",f:"Only if prompted: Settings → Privacy & Security → Developer Mode, turn it on, restart, and confirm after reboot."},
+ vi:{t:"Yêu cầu Chế độ nhà phát triển",c:"Đôi khi iOS yêu cầu Chế độ nhà phát triển trước khi chạy app cài ngoài / ký doanh nghiệp.",f:"Chỉ khi được hỏi: Cài đặt → Quyền riêng tư & Bảo mật → Chế độ nhà phát triển, bật lên, khởi động lại máy và xác nhận sau khi máy lên."}},
+{kw:"presigned pre-signed signed ipa website ký sẵn trang web ky san download site",
+ en:{t:"Pre-signed IPA from a website",c:"Re-uploaded, pre-signed builds may be modified, outdated, or signed in a way that breaks 3105 — and you can't tell from outside.",f:"Delete it. Download the unsigned version matching your iOS from the Download tab and sign it yourself with an enterprise certificate."},
+ vi:{t:"IPA ký sẵn tải từ website",c:"Các bản đăng lại, ký sẵn có thể đã bị sửa, đã cũ, hoặc ký theo cách làm hỏng 3105 — và bạn không thể biết từ bên ngoài.",f:"Xóa đi. Tải phiên bản chưa ký khớp với iOS của bạn ở tab Tải file và tự ký bằng chứng chỉ doanh nghiệp."}},
+{kw:"crash closes immediately wont open won't open văng tự đóng không mở được khong mo duoc dong ngay",
+ en:{t:"App crashes / closes immediately",c:"Could be an expired/revoked certificate, an untrusted profile, or the wrong version for your iOS build.",f:"Trust the profile first. If it still closes, re-download the version matching your iOS, re-sign with a valid enterprise certificate (bundle ID set per your version's rule), and reinstall."},
+ vi:{t:"App bị văng / tự đóng ngay",c:"Có thể do chứng chỉ hết hạn / bị thu hồi, profile chưa tin cậy, hoặc sai phiên bản cho build iOS của bạn.",f:"Tin cậy profile trước. Nếu vẫn tự đóng, tải lại phiên bản khớp với iOS, ký lại bằng chứng chỉ doanh nghiệp còn hiệu lực (đặt bundle ID đúng quy tắc từng bản) rồi cài lại."}},
+{kw:"patch restore broke broken app bản vá khôi phục hỏng ban va khoi phuc",
+ en:{t:"A patch misbehaved",c:"A .3105 patch, dialer theme or wallpaper changed app data in a way you don't want.",f:"Use 3105's built-in backup, reset and restore options in the Installed library to undo it. If an app is badly broken, restore your device backup."},
+ vi:{t:"Bản vá gây trục trặc",c:"Một bản vá .3105, giao diện bàn phím gọi hoặc hình nền đã sửa dữ liệu ứng dụng theo cách bạn không muốn.",f:"Dùng tính năng sao lưu, đặt lại và khôi phục có sẵn trong thư viện Đã cài của 3105 để hoàn tác. Nếu một app hỏng nặng, hãy khôi phục từ bản sao lưu thiết bị."}},
+{kw:"3.0.1 bundle id app id hotd0g hotdog blobswap không đổi bundle doi bundle id chung chi doi theo app id",
+ en:{t:"3.0.1: bundle ID not changed to the certificate's App ID",c:"3.0.1 uses hotd0g, which identifies the app by the certificate/profile's App ID. Signing 3.0.1 while keeping its file bundle ID (com.yangjiii.3105) — or copying the 2.0/2.3 keep-it rule — breaks it.",f:"Re-sign 3.0.1 changing the bundle ID to your certificate/profile's App ID, turn iCloud Drive ON, then reinstall. Tip: blobswap lets several hotd0g apps coexist."},
+ vi:{t:"3.0.1: chưa đổi Bundle ID theo App ID của chứng chỉ",c:"3.0.1 dùng hotd0g, cơ chế nhận diện app qua App ID của chứng chỉ/profile. Ký 3.0.1 mà giữ bundle ID trong file (com.yangjiii.3105) — hoặc áp quy tắc giữ nguyên của 2.0/2.3 — sẽ làm hỏng.",f:"Ký lại 3.0.1 và đổi Bundle ID theo App ID của chứng chỉ/profile, bật iCloud Drive, rồi cài lại. Mẹo: blobswap cho phép nhiều ứng dụng dùng hotd0g cùng tồn tại."}},
+{kw:"icloud drive icloud off tắt icloud tat icloud bật icloud bat icloud 3.0.1",
+ en:{t:"3.0.1: iCloud Drive is off",c:"3.0.1 requires iCloud Drive turned ON; with it off, first launch / container access fails even when signing is correct.",f:"Turn it on: Settings → [your name] → iCloud → iCloud Drive → Sync this iPhone/iPad ON. Then reopen 3105 (reinstall if it still misbehaves)."},
+ vi:{t:"3.0.1: chưa bật iCloud Drive",c:"3.0.1 yêu cầu bật iCloud Drive; nếu tắt, lần mở đầu / truy cập container sẽ lỗi dù ký đúng.",f:"Bật ở: Cài đặt → [tên của bạn] → iCloud → iCloud Drive → Đồng bộ iPhone/iPad này. Rồi mở lại 3105 (cài lại nếu vẫn trục trặc)."}},
+{kw:"app group appgroup entitlement worse_query 2.3 quyền appgroup quyen app group thiếu quyen",
+ en:{t:"2.3: missing App Group entitlement (worse_query range)",c:"On iOS 26.0–27.3 beta 1, 2.3 uses worse_query, which needs an App Group container. If your certificate/profile has no App Group entitlement, signing succeeds but containers stay empty.",f:"Use a certificate/profile that includes App Group, declare the app group when signing, keep the bundle ID com.apple.mobile.MobileHouseArrest, and reinstall. On iOS 18.7.2–18.7.10 (Airlift) this doesn't apply."},
+ vi:{t:"2.3: thiếu quyền App Group (dải worse_query)",c:"Ở iOS 26.0–27.3 beta 1, 2.3 dùng worse_query, cơ chế cần container App Group. Nếu chứng chỉ/profile không có quyền App Group, ký vẫn thành công nhưng container trống.",f:"Dùng chứng chỉ/profile có App Group, khai báo app group khi ký, giữ bundle ID com.apple.mobile.MobileHouseArrest, rồi cài lại. Ở iOS 18.7.2–18.7.10 (Airlift) thì không cần."}},
+{kw:"sidestore altstore 3utools livecontainer free apple id apple id miễn phí mien phi cài qua sidestore",
+ en:{t:"Installed via SideStore / free Apple ID",c:"2.0 cannot install via SideStore at all, and a free Apple ID can't grant the access any version needs — the app may open with empty containers.",f:"Sign with an enterprise certificate you're authorized to use (e.g. ESign), following your version's bundle ID rule: keep com.apple.mobile.MobileHouseArrest on 2.0/2.3, change to the certificate's App ID on 3.0.1."},
+ vi:{t:"Cài qua SideStore / Apple ID miễn phí",c:"2.0 không cài được qua SideStore, và Apple ID miễn phí không cấp được quyền truy cập mà bất kỳ phiên bản nào cần — app có thể mở lên nhưng container trống.",f:"Ký bằng chứng chỉ doanh nghiệp bạn được phép dùng (ví dụ ESign), theo đúng quy tắc bundle ID từng bản: giữ nguyên com.apple.mobile.MobileHouseArrest ở 2.0/2.3, đổi theo App ID của chứng chỉ ở 3.0.1."}}
+];
+
+var ERR_STAGE = ["C","C","D","C","B","A","D","C","C","A","C","E","B","D","B","B"];
+ERRORS.forEach(function(e,i){ e.stage = ERR_STAGE[i] || "D"; });
+
+var DIAG = {
+unsupported:{en:{t:"Wrong version for your iOS",c:"Each version covers its own range — 3.0.1 iOS 16+ (27.4 beta 1 untested), 2.3 beta up to 27.2.1/27.3 beta 1, 2.0 the original ranges. The wrong one won't unlock device features.",s:["Confirm version + build in Settings → General → About (tap the version row).","Run the version checker on the Download tab to see which of 3.0.1 / 2.3 / 2.0 fit.","Download that version and sign it by its own bundle ID rule."]},
+ vi:{t:"Sai phiên bản cho iOS của bạn",c:"Mỗi phiên bản hỗ trợ một dải riêng — 3.0.1 iOS 16+ (27.4 beta 1 chưa kiểm tra), 2.3 beta tới 27.2.1/27.3 beta 1, 2.0 các dải gốc. Cài sai bản sẽ không mở được tính năng trên thiết bị.",s:["Xác nhận phiên bản + mã build ở Cài đặt → Cài đặt chung → Giới thiệu (chạm vào dòng phiên bản).","Chạy công cụ kiểm tra phiên bản ở tab Tải file để biết bản nào trong 3.0.1 / 2.3 / 2.0 phù hợp.","Tải bản đó và ký theo đúng quy tắc bundle ID của nó."]}},
+wrongSign:{en:{t:"Wrong signing method",c:"Free Apple ID / SideStore / AltStore / 3uTools / LiveContainer can't grant the access 3105 needs. This is the #1 cause of empty containers.",s:["Download the unsigned version matching your iOS from the Download tab.","Sign it with an enterprise certificate you're authorized to use (e.g. ESign).","Follow your version's bundle ID rule: keep com.apple.mobile.MobileHouseArrest on 2.0/2.3; change to your certificate's App ID on 3.0.1 (iCloud Drive ON).","Install, trust the profile, then check the Application / App Group lists."]},
+ vi:{t:"Ký sai cách",c:"Apple ID miễn phí / SideStore / AltStore / 3uTools / LiveContainer không cấp được quyền truy cập 3105 cần. Đây là nguyên nhân số một khiến container trống.",s:["Tải phiên bản chưa ký khớp với iOS của bạn ở tab Tải file.","Ký bằng chứng chỉ doanh nghiệp bạn được phép dùng (ví dụ ESign).","Theo đúng quy tắc bundle ID từng bản: giữ nguyên com.apple.mobile.MobileHouseArrest ở 2.0/2.3; đổi theo App ID của chứng chỉ ở 3.0.1 (bật iCloud Drive).","Cài đặt, tin cậy profile, rồi kiểm tra danh sách Application / App Group."]}},
+presigned:{en:{t:"Pre-signed IPA from a website",c:"Re-uploaded builds may be modified or signed in a way that breaks 3105.",s:["Delete the current app and IPA.","Download the unsigned version matching your iOS from the Download tab.","Sign it yourself with an enterprise certificate, bundle ID set per your version's rule, then reinstall."]},
+ vi:{t:"IPA ký sẵn tải từ website",c:"Các bản đăng lại có thể đã bị sửa hoặc ký theo cách làm hỏng 3105.",s:["Xóa app và file IPA hiện tại.","Tải phiên bản chưa ký khớp với iOS của bạn ở tab Tải file.","Tự ký bằng chứng chỉ doanh nghiệp, đặt bundle ID đúng quy tắc từng bản, rồi cài lại."]}},
+bundle:{en:{t:"Bundle ID doesn't match your version's rule",c:"The rule flips by version: 2.0/2.3 must keep com.apple.mobile.MobileHouseArrest; 3.0.1 must change the bundle ID to your certificate/profile's App ID. Getting it backwards breaks container access even though the app opens.",s:["Check which version you installed.","2.0/2.3: sign again with rename/randomize off, bundle ID exactly com.apple.mobile.MobileHouseArrest.","3.0.1: sign again changing the bundle ID to your certificate's App ID, and turn iCloud Drive ON.","Reinstall and check the Application / App Group lists."]},
+ vi:{t:"Bundle ID không khớp quy tắc của phiên bản",c:"Quy tắc ngược nhau theo phiên bản: 2.0/2.3 phải giữ nguyên com.apple.mobile.MobileHouseArrest; 3.0.1 phải đổi Bundle ID theo App ID của chứng chỉ/profile. Làm ngược sẽ hỏng quyền truy cập container dù app vẫn mở được.",s:["Kiểm tra bạn đã cài phiên bản nào.","2.0/2.3: ký lại với tùy chọn đổi tên / tạo ngẫu nhiên đã tắt, bundle ID đúng com.apple.mobile.MobileHouseArrest.","3.0.1: ký lại và đổi Bundle ID theo App ID của chứng chỉ, đồng thời bật iCloud Drive.","Cài lại và kiểm tra danh sách Application / App Group."]}},
+integrity:{en:{t:"Modified or wrongly-signed IPA",c:"Integrity errors mean iOS doesn't trust the package: modified file, bad signing, or wrong version for your iOS.",s:["Delete the IPA.","Re-download the version matching your iOS from the Download tab.","Sign from scratch with an enterprise certificate, bundle ID set per your version's rule.","Install the freshly signed app."]},
+ vi:{t:"IPA đã bị sửa hoặc ký sai",c:"Lỗi toàn vẹn nghĩa là iOS không tin gói cài đặt: file đã bị sửa, ký sai, hoặc sai phiên bản cho iOS của bạn.",s:["Xóa file IPA.","Tải lại phiên bản khớp với iOS của bạn ở tab Tải file.","Ký lại từ đầu bằng chứng chỉ doanh nghiệp, đặt bundle ID đúng quy tắc từng bản.","Cài app vừa ký xong."]}},
+trust:{en:{t:"Profile not trusted yet",c:"iOS blocks enterprise-signed apps until you trust the profile.",s:["Open Settings → General → VPN & Device Management.","Tap the enterprise profile, then Trust, and confirm.","Open 3105 again."]},
+ vi:{t:"Profile chưa được tin cậy",c:"iOS chặn app ký doanh nghiệp cho đến khi bạn tin cậy profile.",s:["Mở Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị.","Chạm vào profile doanh nghiệp, chọn Tin cậy và xác nhận.","Mở lại 3105."]}},
+cert:{en:{t:"Certificate expired or revoked",c:"You trusted the profile but the app still won't open — the certificate itself is likely no longer valid.",s:["Re-sign with a valid enterprise certificate you're authorized to use, bundle ID set per your version's rule.","Reinstall and trust the new profile if iOS asks."]},
+ vi:{t:"Chứng chỉ hết hạn hoặc bị thu hồi",c:"Bạn đã tin cậy profile nhưng app vẫn không mở được — nhiều khả năng bản thân chứng chỉ không còn hiệu lực.",s:["Ký lại bằng chứng chỉ doanh nghiệp còn hiệu lực mà bạn được phép dùng, đặt bundle ID đúng quy tắc từng bản.","Cài lại và tin cậy profile mới nếu iOS yêu cầu."]}},
+emptyUnknown:{en:{t:"Signing didn't grant container access",c:"Your answers look right, but empty lists still point at signing: wrong certificate type, the other version's bundle ID rule, missing App Group (2.3), iCloud Drive off (3.0.1), or the wrong version for your iOS.",s:["Re-download the version matching your iOS from the Download tab.","Sign with an enterprise certificate and double-check your version's rule: 2.0/2.3 keep com.apple.mobile.MobileHouseArrest (2.3/iOS 26+ needs App Group); 3.0.1 change to the certificate's App ID with iCloud Drive ON.","Reinstall, trust the profile, and re-check the lists. On iOS 17–18, run the in-app kernel exploit first."]},
+ vi:{t:"Việc ký chưa cấp quyền truy cập container",c:"Câu trả lời của bạn trông ổn, nhưng danh sách trống vẫn chỉ về việc ký: sai loại chứng chỉ, áp nhầm quy tắc bundle ID của bản kia, thiếu App Group (2.3), chưa bật iCloud Drive (3.0.1), hoặc sai phiên bản cho iOS.",s:["Tải lại phiên bản khớp với iOS của bạn ở tab Tải file.","Ký bằng chứng chỉ doanh nghiệp và kiểm tra kỹ quy tắc từng bản: 2.0/2.3 giữ nguyên com.apple.mobile.MobileHouseArrest (2.3/iOS 26+ cần App Group); 3.0.1 đổi theo App ID của chứng chỉ và bật iCloud Drive.","Cài lại, tin cậy profile và kiểm tra lại danh sách. Trên iOS 17–18, chạy kernel exploit trong app trước."]}},
+exploit:{en:{t:"Kernel exploit needs a retry",c:"On iOS 17–18 the exploit is manual and a failed attempt may restart the app. That's expected.",s:["Reopen 3105 and tap the in-app exploit button again.","Repeat until it succeeds; keep a current backup."]},
+ vi:{t:"Kernel exploit cần chạy lại",c:"Trên iOS 17–18, exploit chạy thủ công và lần chạy thất bại có thể làm app khởi động lại. Đó là điều bình thường.",s:["Mở lại 3105 và bấm nút exploit trong app lần nữa.","Lặp lại đến khi thành công; giữ bản sao lưu luôn mới."]}},
+generic:{en:{t:"Start from a clean, known-good install",c:"Nothing in your answers points to one cause, so redo the install cleanly — it fixes most cases.",s:["Back up your device.","Download the version matching your iOS from the Download tab.","Sign with an enterprise certificate, bundle ID per your version's rule (keep on 2.0/2.3, change to the certificate's App ID on 3.0.1).","Install, trust the profile, and verify the Application / App Group lists."]},
+ vi:{t:"Bắt đầu lại bằng một lần cài sạch, đúng chuẩn",c:"Câu trả lời của bạn chưa chỉ ra một nguyên nhân cụ thể, nên hãy cài lại sạch sẽ — cách này sửa được hầu hết trường hợp.",s:["Sao lưu thiết bị.","Tải phiên bản khớp với iOS của bạn ở tab Tải file.","Ký bằng chứng chỉ doanh nghiệp, bundle ID theo đúng quy tắc từng bản (giữ nguyên ở 2.0/2.3, đổi theo App ID của chứng chỉ ở 3.0.1).","Cài đặt, tin cậy profile và kiểm chứng danh sách Application / App Group."]}}
+};
+
+var lang = "vi";
+var EN = {}, ENPH = {}, ENALT = {};
+document.querySelectorAll("[data-i18n]").forEach(function(el){ EN[el.getAttribute("data-i18n")] = el.innerHTML; });
+document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ ENPH[el.getAttribute("data-i18n-ph")] = el.getAttribute("placeholder") || ""; });
+document.querySelectorAll("[data-i18n-alt]").forEach(function(el){ ENALT[el.getAttribute("data-i18n-alt")] = el.getAttribute("alt") || ""; });
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d"); }
+
+/* ---------- Tabs ---------- */
+var TABS = ["download","guide","errors"];
+var HASHMAP = {download:"download",guide:"guide",errors:"errors",compatibility:"download",compare:"download",versions:"download","dl-checklist":"download",what:"guide",steps:"guide","phase-0":"guide","phase-1":"guide","phase-2":"guide","phase-3":"guide","phase-4":"guide","phase-5":"guide","phase-6":"guide",diagnosis:"errors",faq:"errors"};
+/* Keep anchors clear of the sticky navbar (+ phase bar in the Guide):
+   measure the real bar heights instead of hard-coding offsets. */
+function syncNavOffset(){
+  var header = $("siteHeader");
+  if(!header) return;
+  var railLayout = window.matchMedia && window.matchMedia("(min-width:901px)").matches;
+  var navOffset = railLayout ? 20 : Math.ceil(header.getBoundingClientRect().height) + 14;
+  var phaseNav = document.querySelector(".phase-nav");
+  var phaseH = (phaseNav && !$("panel-guide").hidden)
+    ? Math.ceil(phaseNav.getBoundingClientRect().height) : 0;
+  document.documentElement.style.setProperty("--nav-offset", navOffset+"px");
+  document.documentElement.style.setProperty("--anchor-offset", (navOffset+phaseH+12)+"px");
+}
+function syncNavShadow(){
+  var header = $("siteHeader");
+  if(header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+}
+var navTicking = false;
+window.addEventListener("scroll", function(){
+  if(navTicking) return;
+  navTicking = true;
+  requestAnimationFrame(function(){ syncNavShadow(); navTicking = false; });
+}, {passive:true});
+window.addEventListener("resize", syncNavOffset);
+if(window.ResizeObserver){
+  var navRO = new ResizeObserver(syncNavOffset);
+  if($("siteHeader")) navRO.observe($("siteHeader"));
+  var phaseNavEl = document.querySelector(".phase-nav");
+  if(phaseNavEl) navRO.observe(phaseNavEl);
+}
+var lastHashHandled = null;
+function activateTab(tab, scrollTo, updateHash){
+  if(TABS.indexOf(tab)<0) tab="guide";
+  TABS.forEach(function(t){
+    $("tab-"+t).setAttribute("aria-selected", t===tab ? "true":"false");
+    $("panel-"+t).hidden = t!==tab;
+  });
+  syncNavOffset();
+  if(updateHash){
+    var target = "#" + (scrollTo || tab);
+    lastHashHandled = target;
+    if(location.hash !== target){
+      try{ history.pushState(null,"",target); }
+      catch(e){ location.hash = target; }
+    }
+  }
+  if(scrollTo){
+    var el = $(scrollTo);
+    if(el){ setTimeout(function(){ el.scrollIntoView({behavior:"smooth",block:"start"}); },30); return; }
+  }
+}
+TABS.forEach(function(t){
+  $("tab-"+t).addEventListener("click",function(){ activateTab(t,null,true); window.scrollTo({top:0,behavior:"smooth"}); });
+});
+document.querySelector(".tabbar").addEventListener("keydown",function(e){
+  if(e.key!=="ArrowRight" && e.key!=="ArrowLeft") return;
+  var cur = TABS.filter(function(t){return $("tab-"+t).getAttribute("aria-selected")==="true";})[0];
+  var i = TABS.indexOf(cur);
+  i = (i + (e.key==="ArrowRight"?1:-1) + TABS.length) % TABS.length;
+  activateTab(TABS[i],null,true); $("tab-"+TABS[i]).focus();
+});
+document.addEventListener("click",function(e){
+  var a = e.target.closest ? e.target.closest("[data-tab-link]") : null;
+  if(!a) return;
+  e.preventDefault();
+  activateTab(a.getAttribute("data-tab-link"), a.getAttribute("data-scroll-to"), true);
+  var focusId = a.getAttribute("data-focus");
+  if(focusId){
+    setTimeout(function(){
+      var f = $(focusId);
+      if(f) f.focus({preventScroll:true});
+    }, 550);
+  }
+});
+document.querySelector(".phase-nav").addEventListener("click",function(e){
+  var a = e.target.closest ? e.target.closest('a[href^="#phase-"]') : null;
+  if(!a) return;
+  e.preventDefault();
+  activateTab("guide", a.getAttribute("href").slice(1), true);
+});
+function fromHash(){
+  var raw = location.hash || "";
+  if(raw === lastHashHandled) return;
+  lastHashHandled = raw;
+  var h = raw.replace("#","");
+  if(!h){ activateTab("download",null,false); return; }
+  if(HASHMAP[h]) activateTab(HASHMAP[h], HASHMAP[h]!==h ? h : null, false);
+}
+window.addEventListener("hashchange",fromHash);
+window.addEventListener("popstate",fromHash);
+
+/* ---------- Compatibility checker ---------- */
+var BETA_BUILDS = {"24A5355Q":"iOS 27 Developer Beta 1","24A5370H":"iOS 27 Developer Beta 2","24A5380H":"iOS 27 Developer Beta 3 / Public Beta 1","24A5390F":"iOS 27 Developer Beta 4 / Public Beta 2"};
+var lastCheck = null;
+function parseVer(v){
+  var m = String(v).trim().match(/^(\d+)(?:\.(\d+))?(?:\.(\d+))?$/);
+  if(!m) return null;
+  return [parseInt(m[1],10), parseInt(m[2]||"0",10), parseInt(m[3]||"0",10)];
+}
+function cmpVer(a,b){ for(var i=0;i<3;i++){ if(a[i]!==b[i]) return a[i]<b[i]?-1:1; } return 0; }
+function runCheck(){
+  var verRaw = $("verInput").value.trim(), buildRaw = $("buildInput").value.trim();
+  var S = STR[lang];
+  var build = buildRaw.toUpperCase().replace(/[^A-Z0-9]/g,"");
+  var box = $("result");
+  function show(cls, icon, title, html){
+    lastCheck = true;
+    box.className = "result show "+cls;
+    box.innerHTML = '<h3><span class="badge" aria-hidden="true">'+icon+"</span>"+esc(title)+"</h3>"+html;
+  }
+  if(!verRaw && !buildRaw){ show("amber","?",S.checkAmberTitle,"<p>"+esc(S.checkEmpty)+"</p>"); return; }
+  var v = verRaw ? parseVer(verRaw) : null;
+  if(verRaw && !v){ show("amber","?",S.checkAmberTitle,"<p>"+esc(S.checkInvalid)+"</p>"); return; }
+  if(v && v[0]>=19 && v[0]<=25){ show("amber","?",S.checkAmberTitle,"<p>"+esc(S.checkNoSuch)+"</p>"); return; }
+  if(!v && build && !BETA_BUILDS[build]){ show("amber","?",S.checkAmberTitle,"<p>"+esc(S.checkBuildUnknown(buildRaw))+"</p>"); return; }
+
+  /* support: yes | no | untested | beta | build */
+  var sup = {"3.0.1":"no","2.3":"no","2.0":"no"}, notes = [];
+  if(build && BETA_BUILDS[build]){
+    sup = {"3.0.1":"yes","2.3":"yes","2.0":"yes"};
+  } else if(v){
+    if(cmpVer(v,[16,0,0])>=0 && cmpVer(v,[27,4,0])<0) sup["3.0.1"]="yes";
+    else if(cmpVer(v,[27,4,0])>=0) sup["3.0.1"]="untested";
+    if(cmpVer(v,[17,0,0])>=0 && cmpVer(v,[18,7,10])<=0){
+      sup["2.3"]="yes";
+      if(cmpVer(v,[18,7,2])>=0) notes.push(S.noteAirlift);
+    }
+    if(cmpVer(v,[26,0,0])>=0 && cmpVer(v,[27,2,1])<=0){ sup["2.3"]="yes"; notes.push(S.noteWorse); }
+    if(v[0]===27 && v[1]===3) sup["2.3"]="beta";
+    if(cmpVer(v,[17,0,0])>=0 && cmpVer(v,[18,7,1])<=0) sup["2.0"]="yes";
+    if(cmpVer(v,[26,0,0])>=0 && cmpVer(v,[26,6,1])<=0) sup["2.0"]="yes";
+    if(v[0]===27 && v[1]===0) sup["2.0"] = build ? "no" : "build";
+    if(v[0]===17 || v[0]===18) notes.push(S.checkKernel);
+  }
+  var label = v ? "iOS "+verRaw : BETA_BUILDS[build]+" ("+buildRaw+")";
+  if(v && build && BETA_BUILDS[build]) label += " · "+BETA_BUILDS[build]+" ("+buildRaw+")";
+  var icons = {yes:"✓",no:"✕",untested:"?",beta:"?",build:"?"};
+  var words = {yes:S.supYes,no:S.supNo,untested:S.supUntested,beta:S.supBeta,build:S.supBuild};
+  var html = "<p>"+esc(label)+":</p><ul>" + ["3.0.1","2.3","2.0"].map(function(k){
+    return "<li>"+icons[sup[k]]+" 3105 "+k+" — "+esc(words[sup[k]])+"</li>";
+  }).join("") + "</ul>";
+  var rec, cls, icon, title, recKey = null;
+  if(sup["3.0.1"]==="yes"){ rec=S.rec301; cls="ok"; icon="✓"; title=S.checkOkTitle; recKey="3.0.1"; }
+  else if(sup["2.3"]==="yes"){ rec=S.rec23; cls="ok"; icon="✓"; title=S.checkOkTitle; recKey="2.3"; }
+  else if(sup["2.0"]==="yes"){ rec=S.rec20; cls="ok"; icon="✓"; title=S.checkOkTitle; recKey="2.0"; }
+  else if(sup["3.0.1"]==="untested" || sup["2.3"]==="beta" || sup["2.0"]==="build"){
+    rec = sup["3.0.1"]==="untested" ? S.recUntested : S.checkNeedBuild;
+    cls="amber"; icon="?"; title=S.checkAmberTitle;
+  } else { rec=S.recNone; cls="bad"; icon="✕"; title=S.checkBadTitle; }
+  html += '<p class="rec">'+esc(rec)+"</p>";
+  notes.forEach(function(n){ html += '<p class="note-line">'+esc(n)+"</p>"; });
+  var DL = {
+    "3.0.1":{label:"3.0.1", file:"3105-3.0.1-build18-onboard-revert-20261218.ipa", size:"5.3 MB"},
+    "2.3":{label:"2.3 beta", file:"3105-2.3-beta1-build17-20261126-unsigned.ipa", size:"8.1 MB"},
+    "2.0":{label:"2.0", file:"3105-2.0-unsigned.ipa", size:"4.4 MB"}
+  };
+  if(recKey){
+    var d = DL[recKey];
+    html += '<div class="rec-dl"><a class="btn primary rec-dl-btn" href="downloads/'+d.file+'" download>'+esc(S.dlBtn(d.label))+"</a>"
+      + '<div class="rec-file"><code>'+esc(d.file)+"</code> \u00b7 "+esc(d.size)+" \u00b7 "+esc(S.unsignedLabel)+"</div>"
+      + '<p class="rec-notes-title">'+esc(S.dlNotesTitle)+"</p>"
+      + '<ul class="rec-notes">'+S.dlNotes[recKey].map(function(n){return "<li>"+esc(n)+"</li>";}).join("")+"</ul></div>";
+    var others = ["3.0.1","2.3","2.0"].filter(function(k){ return k!==recKey && sup[k]==="yes"; });
+    if(others.length){
+      html += '<div class="also-dl"><p>'+esc(S.alsoTitle)+"</p><ul>"+others.map(function(k){
+        return '<li><a href="downloads/'+DL[k].file+'" download>'+esc(S.dlBtn(DL[k].label))+"</a> \u00b7 "+esc(DL[k].size)+" \u00b7 "+esc(S.dlShort[k])+"</li>";
+      }).join("")+"</ul></div>";
+    }
+  } else if(sup["3.0.1"]==="untested"){
+    html += '<p class="note-line"><a href="#download" data-tab-link="download" data-scroll-to="versions">'+esc(S.untestedSee)+"</a></p>";
+  }
+  show(cls, icon, title, html);
+}
+$("checkBtn").addEventListener("click",runCheck);
+["verInput","buildInput"].forEach(function(id){
+  $(id).addEventListener("keydown",function(e){ if(e.key==="Enter") runCheck(); });
+});
+var PRESETS = [["iOS 16.7","16.7",""],["iOS 18.7.5","18.7.5",""],["iOS 26.2","26.2",""],["iOS 27.2.1","27.2.1",""],["27 DB4 · 24A5390f","","24A5390f"],["iOS 27.4","27.4",""]];
+function renderPresets(){
+  $("presets").innerHTML = PRESETS.map(function(p,i){ return '<button type="button" data-preset="'+i+'">'+esc(p[0])+"</button>"; }).join("");
+  $("presets").querySelectorAll("[data-preset]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var p = PRESETS[parseInt(b.getAttribute("data-preset"),10)];
+      $("verInput").value=p[1]; $("buildInput").value=p[2]; runCheck();
+    });
+  });
+}
+
+/* ---------- Error search ---------- */
+var CHIPS = {
+ en:["Unable to Verify App","empty containers","iCloud Drive","App Group","SideStore","bundle ID","không mở được"],
+ vi:["Không thể xác minh","danh sách trống","iCloud Drive","App Group","SideStore","bundle ID","không mở được"]
+};
+function searchErrors(q){
+  q = norm(q).trim();
+  if(!q) return ERRORS.slice();
+  var tokens = q.split(/\s+/).filter(function(t){return t.length>1;});
+  return ERRORS.map(function(e){
+    var hay = norm(e.kw+" "+e.en.t+" "+e.vi.t);
+    var score = 0;
+    if(hay.indexOf(q)>=0) score += 10;
+    tokens.forEach(function(t){ if(hay.indexOf(t)>=0) score += 2; });
+    return {e:e,score:score};
+  }).filter(function(r){return r.score>0;})
+    .sort(function(a,b){return b.score-a.score;})
+    .map(function(r){return r.e;});
+}
+function renderErrors(){
+  var q = $("errInput").value;
+  var list = searchErrors(q), S = STR[lang];
+  $("errCount").textContent = q.trim() ? S.errCount(list.length) : S.errAll;
+  if(!list.length){
+    $("errResults").innerHTML = '<div class="no-match">'+esc(S.errNoMatch)+"</div>";
+    return;
+  }
+  var html = "";
+  ["A","B","C","D","E"].forEach(function(st){
+    var group = list.filter(function(e){ return e.stage===st; });
+    if(!group.length) return;
+    html += '<div class="stage-head"><span class="n" aria-hidden="true">'+st+'</span><h3>'+esc(S["stage"+st])+"</h3></div>";
+    html += group.map(function(e){
+      var d = e[lang];
+      return '<article class="err-card"><h3>'+esc(d.t)+"</h3><p><b>"+esc(S.causeLabel)+"</b>"+esc(d.c)+'</p><p class="fix"><b>'+esc(S.fixLabel)+"</b>"+esc(d.f)+'</p><p class="avoid"><b>'+esc(S.avoidLabel)+"</b>"+esc(S["avoid"+st])+"</p></article>";
+    }).join("");
+  });
+  $("errResults").innerHTML = html;
+}
+function renderChips(){
+  $("errChips").innerHTML = CHIPS[lang].map(function(c,i){ return '<button type="button" data-chip="'+i+'">'+esc(c)+"</button>"; }).join("");
+  $("errChips").querySelectorAll("[data-chip]").forEach(function(b){
+    b.addEventListener("click",function(){
+      $("errInput").value = CHIPS[lang][parseInt(b.getAttribute("data-chip"),10)];
+      renderErrors();
+    });
+  });
+}
+$("errBtn").addEventListener("click",renderErrors);
+$("errInput").addEventListener("input",renderErrors);
+$("errInput").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); renderErrors(); } });
+
+/* ---------- Diagnosis ---------- */
+var lastDiag = null;
+function radioVal(name){
+  var el = document.querySelector('input[name="'+name+'"]:checked');
+  return el ? el.value : "";
+}
+function diagnose(){
+  var version=radioVal("qVersion"), sign=radioVal("qSign"), bundle=radioVal("qBundle"),
+      trust=radioVal("qTrust"), symptom=radioVal("qSymptom");
+  var box = $("diagResult"), S = STR[lang];
+  if(!sign && !symptom){
+    lastDiag = "incomplete";
+    box.className="diag-result show";
+    box.innerHTML="<h3>"+esc(S.diagTitle)+"</h3><p>"+esc(S.diagIncomplete)+"</p>";
+    return;
+  }
+  var key;
+  if(version==="no") key="unsupported";
+  else if(sign==="free"||sign==="unsupported") key="wrongSign";
+  else if(sign==="presigned") key="presigned";
+  else if(bundle==="changed") key="bundle";
+  else if(symptom==="integrity") key="integrity";
+  else if(symptom==="wontopen" && trust!=="yes") key="trust";
+  else if(symptom==="wontopen") key="cert";
+  else if(symptom==="empty") key="emptyUnknown";
+  else if(symptom==="exploit") key="exploit";
+  else key="generic";
+  lastDiag = key;
+  var d = DIAG[key][lang];
+  box.className="diag-result show";
+  box.innerHTML="<h3>"+esc(S.diagTitle)+": "+esc(d.t)+"</h3><p>"+esc(d.c)+"</p><ol>"+
+    d.s.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ol>";
+}
+$("diagForm").addEventListener("submit",function(e){ e.preventDefault(); diagnose(); });
+
+/* ---------- Copy bundle ID ---------- */
+document.querySelectorAll("[data-copy-bundle],[data-copy]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var text = btn.getAttribute("data-copy") || "com.apple.mobile.MobileHouseArrest";
+    var done = function(ok){
+      var original = (lang==="vi" ? VI : EN)[btn.getAttribute("data-i18n")];
+      btn.textContent = ok ? STR[lang].copied : STR[lang].copyFail;
+      setTimeout(function(){ btn.innerHTML = original; },2200);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done(true);},function(){fallback();});
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      var ok=false;
+      try{ ok=document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); done(ok);
+    }
+  });
+});
+
+/* ---------- Theme ---------- */
+function effectiveDark(){
+  var t=document.documentElement.getAttribute("data-theme");
+  if(t) return t==="dark";
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function syncThemeBtn(){
+  $("themeBtn").setAttribute("data-icon", effectiveDark() ? "sun" : "moon");
+  $("themeBtn").setAttribute("aria-label", STR[lang].themeLabel);
+}
+$("themeBtn").addEventListener("click",function(){
+  document.documentElement.setAttribute("data-theme", effectiveDark() ? "light" : "dark");
+  syncThemeBtn();
+});
+
+/* ---------- Language ---------- */
+function setLang(next){
+  lang = next==="vi" ? "vi" : "en";
+  document.documentElement.lang = lang;
+  document.title = lang==="vi" ? "Hướng dẫn cài đặt 3105 — 3105 Install Guide" : "3105 Install Guide — Hướng dẫn cài đặt 3105";
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n");
+    el.innerHTML = lang==="vi" ? (VI[k]!==undefined?VI[k]:EN[k]) : EN[k];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    var k=el.getAttribute("data-i18n-ph");
+    el.setAttribute("placeholder", lang==="vi" ? (VI[k]||ENPH[k]) : ENPH[k]);
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach(function(el){
+    var k=el.getAttribute("data-i18n-alt");
+    el.setAttribute("alt", lang==="vi" ? (VI[k]||ENALT[k]) : ENALT[k]);
+  });
+  $("langVi").setAttribute("aria-pressed", lang==="vi"?"true":"false");
+  $("langEn").setAttribute("aria-pressed", lang==="en"?"true":"false");
+  renderPresets(); renderChips(); renderErrors(); syncThemeBtn(); syncNavOffset();
+  if(lastCheck) runCheck();
+  if(lastDiag) diagnose();
+}
+$("langVi").addEventListener("click",function(){ setLang("vi"); });
+$("langEn").addEventListener("click",function(){ setLang("en"); });
+
+/* ---------- Init ---------- */
+activateTab("download",null,false);
+fromHash();
+syncNavShadow(); syncNavOffset();
+setLang("vi"); /* Vietnamese first; the VI/EN toggle switches in-session */
+})();
+</script>
+</body>
+</html>
