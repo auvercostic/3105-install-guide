@@ -967,6 +967,10 @@
         <div class="answer"><p data-i18n="f3A">No — it doesn't install a persistent jailbreak, bootstrap or daemon, and doesn't inject code into third-party apps. It does use device exploits and can modify app data, so there's no guarantee against every app's integrity or jailbreak-detection checks. Never publish logs, app containers, cookies or account databases from it.</p></div>
       </details>
       <details>
+        <summary data-i18n="f7Q">I'm on iOS 27.3.1 — which version do I use?</summary>
+        <div class="answer"><p data-i18n="f7A"><strong>Use 3.0.1</strong>, signed by its rule (Bundle ID changed to the certificate's App ID, iCloud Drive ON). iOS 27.3.1 shipped December 21, 2026 and hotd0g is not in Apple's fix list, but 3.0.1 hasn't been tested directly on this build yet — back up first. 2.3 beta stops at 27.3 beta 1, so it doesn't cover 27.3.1.</p></div>
+      </details>
+      <details>
         <summary data-i18n="f6Q">I'm on iOS 27.4 beta 1 — which version do I use?</summary>
         <div class="answer"><p data-i18n="f6A"><strong>3.0.1 is the only candidate, and 27.4 beta 1 is not tested yet</strong> — untested, not confirmed unsupported. Back up first, sign 3.0.1 by its rule (Bundle ID changed to the certificate's App ID, iCloud Drive ON), and verify with the Application / App Group lists. 2.3 beta stops at 27.3 beta 1 and 2.0 at the 27 Beta 1–4 / Public Beta 1–2 builds.</p></div>
       </details>
@@ -1220,6 +1224,8 @@ p6S2:"Trước khi áp dụng bất kỳ bản vá nào, hãy giữ file gốc a
 p6S3:"Hãy nhớ đây là phần mềm nghiên cứu dùng exploit trên thiết bị, không phải jailbreak: chỉ dùng trên thiết bị và dữ liệu của chính bạn, giữ bản sao lưu luôn mới, và đừng bao giờ đăng log, container ứng dụng, cookie hay cơ sở dữ liệu tài khoản từ nó.",
 p6Done:"✓ Xong khi: bạn biết bản sao lưu và các tùy chọn khôi phục ở đâu — trước bản vá đầu tiên.",
 errStageIntro:"Các triệu chứng được nhóm theo khâu xảy ra: <strong>A</strong> Tải file · <strong>B</strong> Ký chứng chỉ · <strong>C</strong> Cài đặt/tin cậy · <strong>D</strong> App mở được, tính năng hỏng · <strong>E</strong> Đang dùng/bản vá. Mỗi kết quả theo cùng một định dạng: triệu chứng → nguyên nhân khả nghi → cách sửa → cách tránh lần sau.",
+f7Q:"Tôi đang ở iOS 27.3.1 — dùng phiên bản nào?",
+f7A:"<strong>Dùng 3.0.1</strong>, ký theo đúng quy tắc của nó (đổi Bundle ID theo App ID của chứng chỉ, bật iCloud Drive). iOS 27.3.1 ra ngày 21/12/2026 và hotd0g không nằm trong danh sách vá của Apple, nhưng 3.0.1 chưa được kiểm tra trực tiếp trên bản này — hãy sao lưu trước. 2.3 beta chỉ tới 27.3 beta 1 nên không hỗ trợ 27.3.1.",
 f6Q:"Tôi đang ở iOS 27.4 beta 1 — dùng phiên bản nào?",
 f6A:"<strong>3.0.1 là ứng viên duy nhất, và 27.4 beta 1 chưa được kiểm tra</strong> — chưa kiểm chứng, không phải đã xác nhận không hỗ trợ. Hãy sao lưu trước, ký 3.0.1 theo đúng quy tắc của nó (đổi Bundle ID theo App ID của chứng chỉ, bật iCloud Drive), rồi kiểm chứng bằng danh sách Application / App Group. 2.3 beta chỉ tới 27.3 beta 1 và 2.0 chỉ tới các build 27 Beta 1–4 / Public Beta 1–2.",
 footerUpdated:"Cập nhật lần cuối: 22 tháng 12 năm 2026."
@@ -1260,6 +1266,8 @@ en:{
     "2.0":"keep Bundle ID \u00b7 no SideStore"
   },
   noteAirlift:"On iOS 18.7.2–18.7.10, 2.3 uses Airlift.",
+  note2731:"iOS 27.3.1 shipped Dec 21, 2026: hotd0g is not in Apple's fix list, but 3105 3.0.1 hasn't been tested directly on this build yet — back up first.",
+  supYes2731:"supported (not tested directly on 27.3.1 yet)",
   noteWorse:"On iOS 26+, 2.3 uses worse_query and needs the App Group entitlement when signing.",
   checkNoSuch:"iOS jumped from 18 to 26 — there is no iOS 19–25. Check Settings → General → About and try again.",
   checkBuildUnknown:function(b){return "Build "+b+" isn't one of the iOS 27 beta builds 2.0 supports (24A5355q / 24A5370h / 24A5380h / 24A5390f). Enter your iOS version too, and the checker will say which versions fit.";},
@@ -1310,6 +1318,8 @@ vi:{
     "2.0":"giữ nguyên Bundle ID \u00b7 không dùng SideStore"
   },
   noteAirlift:"Ở iOS 18.7.2–18.7.10, 2.3 dùng Airlift.",
+  note2731:"iOS 27.3.1 ra ngày 21/12/2026: hotd0g không nằm trong danh sách vá của Apple, nhưng 3105 3.0.1 chưa được kiểm tra trực tiếp trên bản này — hãy sao lưu trước.",
+  supYes2731:"được hỗ trợ (chưa kiểm tra trực tiếp trên 27.3.1)",
   noteWorse:"Ở iOS 26+, 2.3 dùng worse_query và khi ký cần quyền App Group.",
   checkNoSuch:"iOS nhảy từ 18 lên 26 — không có iOS 19–25. Kiểm tra Cài đặt → Cài đặt chung → Giới thiệu rồi thử lại.",
   checkBuildUnknown:function(b){return "Mã build "+b+" không thuộc các build beta iOS 27 mà 2.0 hỗ trợ (24A5355q / 24A5370h / 24A5380h / 24A5390f). Hãy nhập thêm phiên bản iOS, công cụ sẽ cho biết bản nào phù hợp.";},
@@ -1545,7 +1555,8 @@ function runCheck(){
       if(cmpVer(v,[18,7,2])>=0) notes.push(S.noteAirlift);
     }
     if(cmpVer(v,[26,0,0])>=0 && cmpVer(v,[27,2,1])<=0){ sup["2.3"]="yes"; notes.push(S.noteWorse); }
-    if(v[0]===27 && v[1]===3) sup["2.3"]="beta";
+    if(v[0]===27 && v[1]===3 && verRaw.split(".").length<3) sup["2.3"]="beta";
+    if(cmpVer(v,[27,3,1])>=0 && cmpVer(v,[27,4,0])<0) notes.push(S.note2731);
     if(cmpVer(v,[17,0,0])>=0 && cmpVer(v,[18,7,1])<=0) sup["2.0"]="yes";
     if(cmpVer(v,[26,0,0])>=0 && cmpVer(v,[26,6,1])<=0) sup["2.0"]="yes";
     if(v[0]===27 && v[1]===0) sup["2.0"] = build ? "no" : "build";
@@ -1555,8 +1566,9 @@ function runCheck(){
   if(v && build && BETA_BUILDS[build]) label += " · "+BETA_BUILDS[build]+" ("+buildRaw+")";
   var icons = {yes:"✓",no:"✕",untested:"?",beta:"?",build:"?"};
   var words = {yes:S.supYes,no:S.supNo,untested:S.supUntested,beta:S.supBeta,build:S.supBuild};
+  var is2731 = v && cmpVer(v,[27,3,1])>=0 && cmpVer(v,[27,4,0])<0;
   var html = "<p>"+esc(label)+":</p><ul>" + ["3.0.1","2.3","2.0"].map(function(k){
-    return "<li>"+icons[sup[k]]+" 3105 "+k+" — "+esc(words[sup[k]])+"</li>";
+    return "<li>"+icons[sup[k]]+" 3105 "+k+" — "+esc(k==="3.0.1" && is2731 && sup[k]==="yes" ? S.supYes2731 : words[sup[k]])+"</li>";
   }).join("") + "</ul>";
   var rec, cls, icon, title, recKey = null;
   if(sup["3.0.1"]==="yes"){ rec=S.rec301; cls="ok"; icon="✓"; title=S.checkOkTitle; recKey="3.0.1"; }
@@ -1594,7 +1606,7 @@ $("checkBtn").addEventListener("click",runCheck);
 ["verInput","buildInput"].forEach(function(id){
   $(id).addEventListener("keydown",function(e){ if(e.key==="Enter") runCheck(); });
 });
-var PRESETS = [["iOS 16.7","16.7",""],["iOS 18.7.5","18.7.5",""],["iOS 26.2","26.2",""],["iOS 27.2.1","27.2.1",""],["27 DB4 · 24A5390f","","24A5390f"],["iOS 27.4","27.4",""]];
+var PRESETS = [["iOS 16.7","16.7",""],["iOS 18.7.5","18.7.5",""],["iOS 26.2","26.2",""],["iOS 27.2.1","27.2.1",""],["iOS 27.3.1","27.3.1",""],["27 DB4 · 24A5390f","","24A5390f"],["iOS 27.4","27.4",""]];
 function renderPresets(){
   $("presets").innerHTML = PRESETS.map(function(p,i){ return '<button type="button" data-preset="'+i+'">'+esc(p[0])+"</button>"; }).join("");
   $("presets").querySelectorAll("[data-preset]").forEach(function(b){
