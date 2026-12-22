@@ -606,6 +606,24 @@
     nav.tabbar button svg{width:17px;height:17px}
     footer{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
   }
+
+  /* --- desktop: floating horizontal pill bar (replaces left rail) --- */
+  @media (min-width:901px){
+    body{padding-left:0}
+    header{position:sticky;top:0;left:auto;bottom:auto;width:auto;
+      max-width:1060px;margin:0 auto;padding:14px 18px 0}
+    .navbar{height:auto;max-height:none;display:flex;flex-direction:row;align-items:center;
+      gap:14px;padding:9px 10px 9px 16px;border-radius:999px;overflow:visible}
+    .header-inner{display:contents}
+    .brand{order:1;margin:0;padding:0;flex:none}
+    nav.tabbar{order:2;flex-direction:row;flex:none;margin:0 auto;padding:3px;gap:3px;border-radius:999px}
+    nav.tabbar button{flex:none;justify-content:center;min-height:42px;padding:9px 16px;
+      border-radius:999px;font-size:14.5px;text-align:center;gap:8px}
+    nav.tabbar button svg{width:17px;height:17px}
+    .controls{order:3;margin:0;padding:0;border-top:0;flex:none}
+    main{padding-top:10px}
+    .hero{padding-top:34px}
+  }
 </style>
 </head>
 <body>
@@ -1459,8 +1477,7 @@ var HASHMAP = {download:"download",guide:"guide",errors:"errors",compatibility:"
 function syncNavOffset(){
   var header = $("siteHeader");
   if(!header) return;
-  var railLayout = window.matchMedia && window.matchMedia("(min-width:901px)").matches;
-  var navOffset = railLayout ? 20 : Math.ceil(header.getBoundingClientRect().height) + 14;
+  var navOffset = Math.ceil(header.getBoundingClientRect().height) + 14;
   var phaseNav = document.querySelector(".phase-nav");
   var phaseH = (phaseNav && !$("panel-guide").hidden)
     ? Math.ceil(phaseNav.getBoundingClientRect().height) : 0;
