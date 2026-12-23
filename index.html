@@ -670,6 +670,24 @@
     nav.tabbar button svg{width:25px;height:25px}
     nav.tabbar button[aria-selected="true"]{color:var(--accent);transform:translateY(-1px)}
     footer{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}
+
+    /* floating glass pill back, clear-glass variant */
+    nav.tabbar{padding:8px}
+    nav.tabbar .seg-thumb{display:block;border-radius:26px;
+      background:linear-gradient(160deg,rgba(255,255,255,.30),rgba(255,255,255,.10) 55%,rgba(255,170,110,.16));
+      border:1px solid rgba(255,255,255,.38);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 16px rgba(0,0,0,.28)}
+    nav.tabbar button{padding:6px 2px}
+  }
+  @media (max-width:900px){
+    html[data-theme="light"] nav.tabbar{
+      background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.34) 45%,rgba(255,214,178,.4));
+      border:1px solid rgba(255,255,255,.75);
+      box-shadow:0 20px 44px rgba(150,80,20,.22),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.4)}
+    html[data-theme="light"] nav.tabbar .seg-thumb{
+      background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.45) 55%,rgba(255,205,160,.5));
+      border:1px solid rgba(255,255,255,.9);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 6px 16px rgba(150,80,20,.18)}
   }
 </style>
 </head>
