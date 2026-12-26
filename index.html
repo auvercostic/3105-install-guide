@@ -787,6 +787,15 @@
 
 
   <div class="panel" role="tabpanel" id="panel-download" aria-labelledby="tab-download">
+  <section id="changelog">
+    <div class="glass pad phase">
+      <div class="sec-head"><span class="sec-num">★</span><h3 data-i18n="clTitle">What's new in 3.0.2 · Dec 27</h3></div>
+      <ul>
+        <li data-i18n="cl1">New: <b>zip file import</b>, <b>server sync via Google account</b></li>
+        <li data-i18n="cl2">iOS <b>15+</b> · 27.3.1 supported · 27.4 beta 1 untested</li>
+      </ul>
+    </div>
+  </section>
   <section id="compatibility">
     <div class="sec-head"><span class="sec-num">1</span><h2 data-i18n="dlS1Title">Which version should you pick?</h2></div>
     <p class="sub" data-i18n="dlS1Lead">Three versions are in circulation and GitHub isn't kept up to date. Enter your iOS version (and build for iOS 27 betas) — the checker recommends a version and lists every version that supports your iOS. Find both in <strong>Settings → General → About</strong>; tap the version row to reveal the build number, e.g. 27.0 (24A5390f).</p>
@@ -1002,6 +1011,24 @@
       <ol><li data-i18n="p6S1">Use <strong>Sources</strong> to browse/add repositories and <strong>Installed</strong> to manage downloads (<code>.3105</code> patches, <code>.3105pass</code> dialer themes, <code>.tendies</code> wallpapers).</li><li data-i18n="p6S2">Before applying any patch, keep the original files safe. If a patch misbehaves, undo it with 3105's built-in backup / reset / restore options.</li><li data-i18n="p6S3">Remember this is research software using device exploits, not a jailbreak: only on your own device and data, keep backups current, and never publish logs, app containers, cookies or account databases from it.</li></ol>
       <div class="done" data-i18n="p6Done">✓ Done when: you know where your backup and the restore options are — before your first patch.</div>
     </div>
+    <div class="glass pad phase" id="cert-notes">
+      <div class="sec-head"><span class="sec-num">7</span><h3 data-i18n="certTitle">Certificates</h3></div>
+      <ul>
+        <li data-i18n="cert1"><b>3.0.2:</b> profile needs the Siri entitlement <code>com.apple.developer.siri</code> + VoiceShortcuts</li>
+        <li data-i18n="cert2"><b>2.3:</b> iOS 26+ needs full App Group (5 groups); 18.7.2+ needs VPN entitlements</li>
+        <li data-i18n="cert3"><b>2.0:</b> paid / enterprise certificate</li>
+        <li data-i18n="cert4">Several hotd0g apps at once → <b>blobswap</b></li>
+      </ul>
+    </div>
+    <div class="glass pad phase" id="update-notes">
+      <div class="sec-head"><span class="sec-num">8</span><h3 data-i18n="updTitle">Updating</h3></div>
+      <ul>
+        <li data-i18n="upd1"><b>Install over</b> the old app to keep data; deleting the app or switching certificate loses it</li>
+        <li data-i18n="upd2">2.3 and 3.0 need a key; upgrading 2.3 → 3.0 needs a new key</li>
+        <li data-i18n="upd3">Certificate expired → app crashes; re-sign, and back patches up on the server</li>
+        <li data-i18n="upd4">Sign with <b>LCSign</b>, keep the default options</li>
+      </ul>
+    </div>
   </section>
   </div>
 
@@ -1134,6 +1161,19 @@ warnCopy:"Sao chép bundle ID", warnCopy2:"Sao chép",
 warn301:"Ở <strong>3.0.2 thì ngược lại</strong>: khi ký, <strong>đổi Bundle ID theo App ID của chứng chỉ/profile</strong>, và <strong>bật iCloud Drive</strong> trước lần mở đầu tiên.",
 warnCert:"Hãy dùng chứng chỉ doanh nghiệp mà bạn được phép sử dụng. Hướng dẫn này không cung cấp hay liên kết tới chứng chỉ bị lộ hoặc dùng chung.",
 dlTitle:"Tải 3105",
+clTitle:"Có gì mới ở 3.0.2 · 27/12",
+cl1:"Mới: <b>nhập file zip</b>, <b>đồng bộ server qua tài khoản Google</b>",
+cl2:"iOS <b>15+</b> · 27.3.1 hỗ trợ · 27.4 beta 1 chưa kiểm tra",
+certTitle:"Chứng chỉ",
+cert1:"<b>3.0.2:</b> profile cần quyền Siri <code>com.apple.developer.siri</code> + VoiceShortcuts",
+cert2:"<b>2.3:</b> iOS 26+ cần App Group đủ 5 group; 18.7.2+ cần quyền VPN",
+cert3:"<b>2.0:</b> chứng chỉ mua/doanh nghiệp",
+cert4:"Nhiều app hotd0g cùng lúc → <b>blobswap</b>",
+updTitle:"Cập nhật",
+upd1:"<b>Cài đè</b> giữ dữ liệu; xóa app / đổi chứng chỉ → mất",
+upd2:"2.3 và 3.0 cần key; nâng 2.3 → 3.0 mua key mới",
+upd3:"Cert hết hạn → app văng, ký lại; sao lưu patch trên server",
+upd4:"Ký bằng <b>LCSign</b>, giữ nguyên tùy chọn",
 dlLead:'Có ba phiên bản đang lưu hành và GitHub không được cập nhật kịp — <strong>3.0.2 là bản mới nhất và là bản hầu hết mọi người nên chọn</strong> (iOS 15+). 2.3 beta và 2.0 dành cho các dải iOS cũ và cơ chế cụ thể. Cả ba file dưới đây đều <strong>chưa được ký</strong>: hãy ký trước khi cài, và lưu ý quy tắc bundle ID <strong>ngược nhau</strong> giữa 3.0.2 và 2.0/2.3. (<a href="https://github.com/YangJiiii/3105" target="_blank" rel="noopener">Repo GitHub chính thức</a> là nguồn gốc và nơi ghi công, nhưng có thể không có bản mới nhất.)',
 lblIos:"iOS hỗ trợ", lblIos2:"iOS hỗ trợ", lblIos3:"iOS hỗ trợ",
 lblMech:"Cơ chế", lblMech2:"Cơ chế", lblMech3:"Cơ chế",
